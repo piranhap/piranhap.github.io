@@ -97,7 +97,6 @@ body {
     radial-gradient(ellipse 50% 40% at 20% 80%, rgba(110,231,183,.12), transparent);
   z-index: -1;
 }
-.hero-kicker { color: var(--accent); font-weight: 600; }
 .hero-name {
   font-size: clamp(2.6rem, 8vw, 5.5rem);
   font-weight: 900; letter-spacing: -2px; line-height: 1.05;
@@ -105,7 +104,7 @@ body {
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.hero-title { font-size: clamp(1.2rem, 3.5vw, 2rem); color: var(--text-dim); font-weight: 500; margin: .5rem 0 1rem; min-height: 2.2em; }
+.hero-title { font-size: clamp(1.2rem, 3.5vw, 2rem); color: var(--text-dim); font-weight: 500; margin: .5rem 0 1rem; min-height: 2.2em; line-height: 1.3; }
 .typed { color: var(--accent); font-weight: 700; }
 .cursor-blink { animation: blink 1s step-end infinite; color: var(--accent); }
 @keyframes blink { 50% { opacity: 0; } }
@@ -169,6 +168,7 @@ body {
 .project-top { font-size: 1.8rem; }
 .project-card h3 { font-size: 1.15rem; }
 .project-card p { color: var(--text-dim); font-size: .92rem; flex: 1; }
+.project-card code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; color: var(--accent); }
 .project-tags { display: flex; gap: .4rem; flex-wrap: wrap; }
 .chip {
   font-size: .72rem; font-weight: 700; letter-spacing: .5px;
@@ -178,6 +178,17 @@ body {
 }
 .project-link { color: var(--accent); text-decoration: none; font-weight: 700; font-size: .9rem; }
 .project-link:hover { text-decoration: underline; }
+.project-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; }
+.project-link { overflow-wrap: anywhere; }
+.project-link--post { color: var(--text-dim); font-weight: 600; }
+.now {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88rem;
+  background: rgba(6,10,8,.6); border: 1px solid rgba(110,231,183,.2);
+  border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 2rem; max-width: 800px;
+}
+.now ul { list-style: none; margin-top: .4rem; }
+.now li { color: #cdd5e1; margin: .2rem 0; }
+.now li::before { content: "› "; color: var(--accent); }
 
 /* ============ BLOG ============ */
 .blog-list { display: grid; gap: 1rem; max-width: 800px; }
@@ -190,7 +201,8 @@ body {
   transition: transform .25s, border-color .25s;
 }
 .blog-card:hover { transform: translateX(8px); border-color: rgba(110,231,183,.4); }
-.blog-card h3 { margin: .25rem 0; font-size: 1.15rem; }
+.blog-card h2, .blog-card h3 { margin: .25rem 0; font-size: 1.15rem; color: var(--text); }
+.post .blog-card p { margin-bottom: 0; color: var(--text-dim); }
 .blog-card p { color: var(--text-dim); font-size: .92rem; }
 .blog-date { font-size: .78rem; color: var(--accent); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 .blog-card-more { color: var(--accent); text-decoration: none; font-weight: 700; margin-top: .5rem; }
@@ -230,13 +242,32 @@ body {
 .contact-box h2 { font-size: 1.8rem; font-weight: 900; margin-bottom: .5rem; }
 .contact-box p { color: var(--text-dim); }
 .contact-box .hero-actions { justify-content: center; }
+.contact-prompt { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.2rem; margin-bottom: .5rem; }
 
 /* ============ FOOTER ============ */
 .footer { text-align: center; padding: 2rem; color: var(--text-dim); font-size: .85rem; border-top: 1px solid rgba(255,255,255,.06); }
 
 /* ============ REVEAL ANIMATIONS ============ */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* Only hide when JS is running, so content never disappears without it. */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* ============ ACCESSIBILITY ============ */
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 200;
+  background: var(--accent); color: #06251c; font-weight: 700;
+  padding: .5rem 1rem; border-radius: 8px; text-decoration: none;
+}
+.skip-link:focus { top: .75rem; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .cursor-glow { display: none; }
+}
 
 /* ============ BLOG POST PAGES ============ */
 .post { max-width: 720px; margin: 0 auto; padding: calc(var(--nav-h) + 3rem) 1.5rem 4rem; }
@@ -247,8 +278,20 @@ body {
 .post ul { padding-left: 1.5rem; }
 .post code { background: var(--card); padding: .15rem .4rem; border-radius: 6px; font-size: .88em; color: var(--accent); }
 .post a { color: var(--accent); }
+.post pre { background: var(--card); padding: 1rem; border-radius: 10px; overflow-x: auto; margin-bottom: 1rem; }
+.post pre code { background: none; padding: 0; }
+.post code { overflow-wrap: anywhere; }
+.draft-note {
+  border: 1px dashed rgba(110,231,183,.4); border-radius: 10px;
+  padding: .75rem 1rem; margin-bottom: 2rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .85rem;
+}
+.post .draft-note { color: var(--text-dim); }
 .post-back { display: inline-block; margin-top: 2rem; color: var(--text-dim); text-decoration: none; }
 .post-back:hover { color: var(--text); }
+
+/* Blog pages: nav links always visible, no hamburger */
+.nav-links--static { gap: 1.25rem; }
 
 /* ============ MOBILE ============ */
 @media (max-width: 720px) {
@@ -262,5 +305,19 @@ body {
     transition: all .25s;
   }
   .nav-links.open { transform: none; opacity: 1; pointer-events: auto; }
+  .nav-links.nav-links--static {
+    position: static; flex-direction: row; align-items: center;
+    background: none; padding: 0; border-radius: 0;
+    transform: none; opacity: 1; pointer-events: auto; gap: .9rem;
+  }
+  .nav-links--static a { font-size: .85rem; }
+  .nav-links--static .nav-cta { padding: .35rem .75rem; }
   .cursor-glow { display: none; }
+  .terminal { font-size: .8rem; padding: 1rem; }
+  .hero-stats { gap: 1.5rem; margin-top: 2rem; }
+  .project-card:hover, .blog-card:hover { transform: none; }
+}
+@media (max-width: 420px) {
+  .nav-logo { font-size: .78rem; }
+  .nav-links--static { gap: .6rem; }
 }

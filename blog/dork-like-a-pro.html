@@ -3,43 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dork Like a Pro — Daniel Munoz</title>
+  <title>Dork Like a Pro: the operators I actually use — Daniel Munoz</title>
+  <meta name="description" content="The Google search operators Daniel Munoz actually uses, mostly for his hobby of hunting free AI credits and promo offers." />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="date" content="2026-10" />
+  <meta name="summary" content="My weird hobby is Google-dorking for free AI credits. Here's the toolkit." />
+  <link rel="alternate" type="application/rss+xml" title="Daniel Munoz — blog" href="../feed.xml" />
   <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>" />
 </head>
 <body>
-  <nav class="nav">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
     <a href="../index.html" class="nav-logo">piranha@workshop:~$</a>
-    <ul class="nav-links" style="position:static;opacity:1;pointer-events:auto;transform:none;background:none;padding:0;flex-direction:row;">
-      <li><a href="../index.html#workbench">Projects</a></li>
-      <li><a href="index.html">Blog</a></li>
-      <li><a href="../index.html#contact" class="nav-cta">Contact</a></li>
+    <ul class="nav-links nav-links--static">
+      <li><a href="../index.html#workbench">./workbench</a></li>
+      <li><a href="index.html">./blog</a></li>
+      <li><a href="../index.html#contact" class="nav-cta">contact</a></li>
     </ul>
   </nav>
 
+  <main id="main">
   <article class="post">
-    <p class="blog-date">Nov 2026</p>
-    <h1>Dork Like a Pro: 10 Operators You're Not Using</h1>
-    <p class="post-meta">5 min read · search, google dorks</p>
+    <p class="blog-date">Oct 2026</p>
+    <h1>Dork Like a Pro: the operators I actually use</h1>
+    <p class="post-meta">search · google dorks</p>
 
-    <p>Most people type three words into Google and call it research. Dorks are how you turn Google into a queryable database. Here are the operators I reach for constantly.</p>
+    <p>Confession: one of my hobbies is Google-dorking for free AI tokens, promo codes and credit offers. Not for a business, not to brag about a number — I just like the hunt. Every platform hides its free tier or credit program somewhere slightly different, and finding it is a little puzzle. <span lang="es">La búsqueda es la mitad de la diversión.</span></p>
+    <p>Dorks are how you stop typing three words into Google and start querying it. These are the operators I actually reach for.</p>
 
-    <h2>1. The classics</h2>
+    <h2>The everyday ones</h2>
     <ul>
-      <li><code>site:</code> — search one domain: <code>site:github.com mlx quantization</code></li>
-      <li><code>filetype:</code> — find PDFs, notebooks, datasets: <code>filetype:pdf "free tokens"</code></li>
-      <li><code>intitle:</code> — title must contain: <code>intitle:dork guide</code></li>
-      <li><code>inurl:</code> — URL must contain: <code>inurl:blog pricing credits</code></li>
+      <li><code>site:</code> — stay on one domain: <code>site:github.com mlx quantization</code></li>
+      <li><code>filetype:</code> — only PDFs, docs, etc.: <code>filetype:pdf "startup credits"</code></li>
+      <li><code>intitle:</code> / <code>allintitle:</code> — words in the page title (one, or all of them)</li>
+      <li><code>inurl:</code> — word in the URL: <code>inurl:pricing</code>, <code>inurl:credits</code></li>
+      <li><code>"exact phrase"</code> — quotes force the exact wording</li>
+      <li><code>-word</code> and <code>OR</code> — exclude noise, or accept alternatives</li>
     </ul>
 
-    <h2>2. The underrated ones</h2>
-    <p><code>before:</code> and <code>after:</code> pin results to dates — perfect for finding what's actually current in a fast-moving field like AI. <code>allintitle:</code> ANDs multiple words in titles. <code>related:</code> finds competitors to any site. <code>cache:</code> resurrects dead pages. <code>""</code> quotes force exact phrases, and combining several of these gets you embarrassingly close to SQL.</p>
+    <h2>The underrated ones</h2>
+    <p><code>before:</code> and <code>after:</code> pin results to dates. In a field that changes as fast as AI, that's the difference between a live offer and a dead blog post from two years ago. Combine a few operators and you're surprisingly close to writing a query instead of a search.</p>
+    <p>Older lists (including an earlier version of this post) mention <code>cache:</code> and <code>related:</code>. Google has retired both, so I dropped them.</p>
 
-    <h2>3. My favorite recipe</h2>
-    <p>Finding free AI tokens:</p>
-    <p><code>(free OR promo OR credit) (ai OR api) (token OR credits) inurl:pricing after:2026-06-01</code></p>
-    <p>This single dork has saved me an estimated <strong>$4,000</strong> in API costs this year. The rest of this post breaks down variants for each provider.</p>
+    <h2>My favorite recipe</h2>
+    <p>Hunting for free AI credits:</p>
+    <pre><code>(free OR promo OR credit) (ai OR api) (token OR credits) inurl:pricing after:2026-06-01</code></pre>
+    <p>Swap <code>inurl:pricing</code> for <code>inurl:docs</code> or <code>inurl:blog</code>, or add <code>site:</code> for a specific provider. I won't pretend it's a money printer, but it's a fun way to learn how each platform structures its pages.</p>
+    <p>Plot twist: several of my better finds didn't come from official pages at all. They came from paste sites like Pastebin, where people dump all kinds of things. <code>site:pastebin.com</code> plus a few keywords is worth a try — which brings me to the rule below.</p>
+
+    <h2>One rule</h2>
+    <p>Stick to offers that are meant to be public: free tiers, promos, credit programs, giveaways. Paste sites are also where leaked API keys end up, and those aren't "free tokens" — they're someone else's bill. Don't use them; report them if you can.</p>
+
+    <p>If you'd rather not write dorks by hand, I fine-tuned a tiny model to do it: <a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">piranha-dork-1.5b</a> (more in <a href="fine-tuning-1-5b.html">this note</a>).</p>
 
     <a class="post-back" href="index.html">← all posts</a>
   </article>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Daniel Munoz · piranhap — builder, investigator, sharer · no gatekeeping</p>
+  </footer>
 </body>
 </html>

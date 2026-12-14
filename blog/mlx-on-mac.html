@@ -4,39 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Running 4-bit Models on a Mac with MLX — Daniel Munoz</title>
+  <meta name="description" content="Draft note on running a small 4-bit model locally with MLX on Apple Silicon." />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="date" content="2026-08" />
+  <meta name="summary" content="A short note on keeping a tiny model local. The longer version is still in my notebook." />
+  <link rel="alternate" type="application/rss+xml" title="Daniel Munoz — blog" href="../feed.xml" />
   <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>" />
 </head>
 <body>
-  <nav class="nav">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
     <a href="../index.html" class="nav-logo">piranha@workshop:~$</a>
-    <ul class="nav-links" style="position:static;opacity:1;pointer-events:auto;transform:none;background:none;padding:0;flex-direction:row;">
-      <li><a href="../index.html#workbench">Projects</a></li>
-      <li><a href="index.html">Blog</a></li>
-      <li><a href="../index.html#contact" class="nav-cta">Contact</a></li>
+    <ul class="nav-links nav-links--static">
+      <li><a href="../index.html#workbench">./workbench</a></li>
+      <li><a href="index.html">./blog</a></li>
+      <li><a href="../index.html#contact" class="nav-cta">contact</a></li>
     </ul>
   </nav>
 
+  <main id="main">
   <article class="post">
-    <p class="blog-date">Sep 2026</p>
+    <p class="blog-date">Aug 2026</p>
     <h1>Running 4-bit Models on a Mac with MLX</h1>
-    <p class="post-meta">6 min read · MLX, Apple Silicon</p>
+    <p class="post-meta">MLX · Apple Silicon</p>
+    <p class="draft-note">// draft note — short on purpose. The longer version is still in my notebook.</p>
 
-    <p>Apple Silicon shares memory between CPU and GPU, and MLX is built for exactly that. The result: quantized models that run quietly, fast, and without a discrete GPU.</p>
+    <p>MLX is Apple's array framework for Apple Silicon, and <code>mlx_lm</code> sits on top of it for loading, fine-tuning and running language models. It's what I used for <a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">piranha-dork-1.5b</a>: the base model was already a 4-bit MLX conversion, I fine-tuned it with LoRA in <code>mlx_lm</code>, and the final weights are about 869 MB.</p>
 
-    <h2>Why 4-bit</h2>
-    <p>A 1.5B model at 4-bit is under a gigabyte. A 7B model fits comfortably on most Macs. The quality hit is small on structured tasks and noticeable on open-ended chat — know which side your task falls on.</p>
+    <h2>Why I like it for this</h2>
+    <p>For a tiny tool with one job, local is the whole point: no API bill, nothing leaves the machine, and a model under a gigabyte fits basically anywhere. You don't need a cloud GPU for every AI idea.</p>
 
-    <h2>Practical limits</h2>
-    <ul>
-      <li>Context length eats memory fast; cap it deliberately.</li>
-      <li>Batch size 1 is usually optimal for single-user inference.</li>
-      <li>Watch unified memory pressure — the swap killer is silent.</li>
-    </ul>
+    <h2>My setup</h2>
+    <p>An M5 Mac with 48 GB of unified memory. For a sense of scale: a much bigger model, Qwen4 35B-A3B quantized to Q3_K_M, runs at around 24 tokens per second on it. (That one's a GGUF quant, so it runs through llama.cpp rather than MLX. Different tool, same point: this machine handles local models just fine.)</p>
 
-    <h2>The takeaway</h2>
-    <p>You don't need a cloud GPU to ship useful AI features. For dork generation, small local models are instant, free, and private. That's the whole pitch.</p>
+    <h2>Running it</h2>
+    <pre><code>import mlx_lm.fuse as f
+from mlx_lm import generate
+
+model, tok = f.load("./piranha-dork-1.5b")
+prompt = "### Instruction:\ngenerate a google dork to find speech api credits\n\n### Response:"
+print(generate(model, tok, prompt=prompt, max_tokens=80))</code></pre>
+    <p>Note the raw instruction format — that's how it was trained.</p>
 
     <a class="post-back" href="index.html">← all posts</a>
   </article>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Daniel Munoz · piranhap — builder, investigator, sharer · no gatekeeping</p>
+  </footer>
 </body>
 </html>
