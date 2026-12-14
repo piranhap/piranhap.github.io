@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>opendotsync: syncing dotfiles and shell history in Rust — Daniel Munoz</title>
+  <meta name="description" content="Project note on opendotsync, a Rust tool that syncs dotfiles and shell history across machines with versioned snapshots, merge strategies and age encryption." />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../index.html" class="nav-logo">piranha@workshop:~$</a>
+    <ul class="nav-links nav-links--static">
+      <li><a href="../index.html#workbench">./workbench</a></li>
+      <li><a href="index.html">./blog</a></li>
+      <li><a href="../index.html#contact" class="nav-cta">contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+  <article class="post">
+    <p class="blog-date">Dec 2026</p>
+    <h1>opendotsync: syncing dotfiles and shell history in Rust</h1>
+    <p class="post-meta">project note · rust · systems</p>
+    <p class="draft-note">// project note — what it does and how. The "why" story is coming.</p>
+    <!-- TODO(daniel): why you built it (what annoyed you), and what was hard in Rust. -->
+
+    <p><a href="https://github.com/piranhap/opendotsync" target="_blank" rel="noopener">opendotsync</a> keeps my dotfiles <em>and</em> my shell history in sync across machines. Dotfiles are the easy part. History is the fun part, because two machines both keep writing to it.</p>
+
+    <h2>How a sync works</h2>
+    <ul>
+      <li><code>push</code> packs the tracked files into a versioned <code>.tar.zst</code> snapshot and uploads it (pulling first if the remote is ahead).</li>
+      <li><code>pull</code> downloads the latest snapshot and merges it into what's on disk.</li>
+      <li><code>sync</code> does pull → merge → push in one step, with retry.</li>
+      <li><code>install-timer</code> sets up a systemd timer on Linux or a launchd plist on macOS, so it runs by itself.</li>
+    </ul>
+
+    <h2>The merge part</h2>
+    <p>There are three strategies: last-write-wins (<code>none</code>), history-aware (<code>history</code>), and additive (<code>union</code>). Shell history for bash, zsh and fish is merged by timestamp with a 60-second dedup window, so the same command typed on two machines doesn't show up twice. When a merge really can't be decided, the conflict is stashed locally and you resolve it later with <code>conflicts accept-local</code> or <code>accept-remote</code>.</p>
+
+    <h2>Small things I care about</h2>
+    <ul>
+      <li><strong>Optional age encryption</strong> (x25519 keys), so the store can live somewhere you don't fully trust.</li>
+      <li><strong>Profiles</strong>: separate sync namespaces per machine or context.</li>
+      <li><strong><code>doctor</code></strong>: runs every independent check (config, binaries, backend access, keys, versions) and tells you what's wrong, instead of failing on the first thing.</li>
+      <li><strong><code>init</code> won't overwrite</strong> existing config unless you say <code>--reinit</code>. Tools that touch your home directory should be polite.</li>
+    </ul>
+
+    <a class="post-back" href="index.html">← all posts</a>
+  </article>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Daniel Munoz · piranhap — builder, investigator, sharer · no gatekeeping</p>
+  </footer>
+</body>
+</html>

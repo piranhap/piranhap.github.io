@@ -1,4 +1,7 @@
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // ============ TYPING EFFECT ============
+// The full sentence lives in the parent's aria-label; this is decoration only.
 const phrases = [
   "show my work.",
   "teach what I learn.",
@@ -23,46 +26,39 @@ function typeLoop() {
   pi = (pi + 1) % phrases.length;
   setTimeout(typeLoop, 300);
 }
-typeLoop();
+if (typedEl && !reduceMotion) typeLoop();
 
 // ============ SCROLL REVEAL ============
-const observer = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
-  { threshold: 0.12 }
-);
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-// ============ COUNTER ANIMATION ============
-const counters = document.querySelectorAll(".stat-num");
-const countObs = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const el = e.target, target = +el.dataset.count;
-    let n = 0;
-    const step = Math.max(1, Math.ceil(target / 40));
-    const tick = setInterval(() => {
-      n += step;
-      el.textContent = Math.min(n, target);
-      if (n >= target) clearInterval(tick);
-    }, 40);
-    countObs.unobserve(el);
-  });
-}, { threshold: 0.6 });
-counters.forEach((c) => countObs.observe(c));
+const revealEls = document.querySelectorAll(".reveal");
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  revealEls.forEach((el) => el.classList.add("visible"));
+} else {
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("visible");
+      observer.unobserve(e.target);
+    }),
+    { threshold: 0.12 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+}
 
 // ============ TAG FILTERING ============
 const tagBar = document.getElementById("tagBar");
 const cards = document.querySelectorAll(".project-card");
-tagBar.addEventListener("click", (e) => {
+tagBar?.addEventListener("click", (e) => {
   const btn = e.target.closest(".tag");
   if (!btn) return;
-  tagBar.querySelectorAll(".tag").forEach((t) => t.classList.remove("active"));
-  btn.classList.add("active");
+  tagBar.querySelectorAll(".tag").forEach((t) => {
+    t.classList.toggle("active", t === btn);
+    t.setAttribute("aria-pressed", String(t === btn));
+  });
   const tag = btn.dataset.tag;
   cards.forEach((card) => {
     const show = tag === "all" || card.dataset.tags.split(" ").includes(tag);
     card.classList.toggle("hidden", !show);
-    if (show) {
+    if (show && !reduceMotion) {
       card.classList.remove("visible");
       requestAnimationFrame(() => card.classList.add("visible"));
     }
@@ -71,13 +67,25 @@ tagBar.addEventListener("click", (e) => {
 
 // ============ CURSOR GLOW ============
 const glow = document.getElementById("cursorGlow");
-window.addEventListener("pointermove", (e) => {
-  glow.style.left = e.clientX + "px";
-  glow.style.top = e.clientY + "px";
-});
+if (glow && !reduceMotion) {
+  window.addEventListener("pointermove", (e) => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+  });
+}
 
 // ============ MOBILE NAV ============
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
-navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-navLinks.addEventListener("click", () => navLinks.classList.remove("open"));
+function setNav(open) {
+  navLinks.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+}
+navToggle?.addEventListener("click", () => setNav(!navLinks.classList.contains("open")));
+navLinks?.addEventListener("click", (e) => e.target.closest("a") && setNav(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && navLinks?.classList.contains("open")) {
+    setNav(false);
+    navToggle.focus();
+  }
+});

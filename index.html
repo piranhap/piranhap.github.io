@@ -4,16 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daniel Munoz — builder, investigator, sharer</title>
-  <meta name="description" content="Daniel Munoz (piranhap) — builder across security, systems, and applied AI. Learn it all · teach it forward · no gatekeeping." />
+  <meta name="description" content="Daniel Munoz (piranhap) — a builder who likes learning things and showing the work. Security, DFIR, systems and applied AI. Learn it all · teach it forward · no gatekeeping." />
+  <meta name="theme-color" content="#0b0d12" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <div class="cursor-glow" id="cursorGlow"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-  <nav class="nav">
+  <nav class="nav" aria-label="Main">
     <a href="#" class="nav-logo">piranha@workshop:~$</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#workbench">./workbench</a></li>
       <li><a href="#share">./share</a></li>
@@ -24,21 +27,24 @@
 
   <!-- HERO: terminal intro -->
   <header class="hero">
-    <div class="hero-bg"></div>
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="terminal reveal" id="terminal">
       <p><span class="t-prompt">$</span> whoami</p>
-      <p class="t-out"><strong>daniel munoz</strong> — builder, investigator, sharer</p>
+      <p class="t-out"><strong>daniel munoz</strong> (piranhap) — builder, investigator, sharer</p>
       <p><span class="t-prompt">$</span> cat ./ethos.txt</p>
       <p class="t-out">learn it all · teach it forward · <span class="t-accent">no gatekeeping</span></p>
       <p><span class="t-prompt">$</span> ls ./workbench</p>
-      <p class="t-out">🔍 security&nbsp;&nbsp; 🦴 systems&nbsp;&nbsp; 🤖 applied-ai&nbsp;&nbsp; 🌎 community</p>
+      <p class="t-out"><span aria-hidden="true">🔍</span> security&nbsp;&nbsp; <span aria-hidden="true">🦴</span> systems&nbsp;&nbsp; <span aria-hidden="true">🤖</span> applied-ai&nbsp;&nbsp; <span aria-hidden="true">🌎</span> community</p>
     </div>
     <h1 class="hero-name reveal">Daniel Munoz</h1>
-    <h2 class="hero-title reveal">I build things and <span class="typed" id="typed"></span><span class="cursor-blink">|</span></h2>
+    <p class="hero-title reveal" aria-label="I build things and show my work.">
+      <span aria-hidden="true">I build things and <span class="typed" id="typed">show my work.</span><span class="cursor-blink">|</span></span>
+    </p>
     <p class="hero-sub reveal">
-      Originally from Chile, on the US West Coast. IT, infrastructure, security — and still
-      learning, because that's the fun part. I don't have one lane; I have a workbench.
-      Everything below is proof I actually ship things.
+      From Chile, now in Salt Lake City. My background is IT, infrastructure and security,
+      and my day job is DFIR — but what I really like is building stuff,
+      learning how it works, and showing the work. No single lane; I have a workbench.
+      Everything below links to something you can open and check.
     </p>
     <div class="hero-actions reveal">
       <a href="#workbench" class="btn btn-primary">See the work</a>
@@ -46,81 +52,102 @@
       <a href="https://www.linkedin.com/in/dmunozp/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
     </div>
     <div class="hero-stats reveal">
-      <div class="stat"><span class="stat-num" data-count="6">0</span><span>shipped projects</span></div>
-      <div class="stat"><span class="stat-num" data-count="932">0</span><span>LinkedIn followers</span></div>
-      <div class="stat"><span class="stat-num" data-count="2">0</span><span>languages (EN/ES)</span></div>
+      <div class="stat"><span class="stat-num">4</span><span>public projects</span></div>
+      <div class="stat"><span class="stat-num">2</span><span>languages (EN/ES)</span></div>
+      <div class="stat"><span class="stat-num">3</span><span>communities I show up for</span></div>
     </div>
   </header>
 
+  <main id="main">
   <!-- WORKBENCH: projects -->
   <section id="workbench" class="section">
     <div class="section-head reveal">
       <h2>$ ls ./workbench <span class="t-comment"># proof of work</span></h2>
-      <p>Filter by what a recruiter cares about. Every card says what it proves.</p>
+      <p>Filter by topic. Each card says what it proves, links to where you can check, and has a write-up on the blog.</p>
     </div>
-    <div class="tag-bar reveal" id="tagBar">
-      <button class="tag active" data-tag="all">all</button>
-      <button class="tag" data-tag="security">security</button>
-      <button class="tag" data-tag="ai">applied-ai</button>
-      <button class="tag" data-tag="agents">agents</button>
-      <button class="tag" data-tag="rust">rust</button>
-      <button class="tag" data-tag="systems">systems</button>
-      <button class="tag" data-tag="community">community</button>
-      <button class="tag" data-tag="mlx">mlx</button>
+    <div class="now reveal">
+      <p class="t-prompt">$ tail ./now.log</p>
+      <ul>
+        <li><span class="t-accent">linuxir-agent</span> — still active; the misses from the FOR577 run are the interesting part.</li>
+        <li><span class="t-accent">piranha-dork-1.5b</span> — next step is a real eval.</li>
+        <li><span class="t-accent">this site</span> — a write-up for every project, drafts included.</li>
+      </ul>
     </div>
-    <div class="project-grid" id="projectGrid">
+    <div class="tag-bar reveal" id="tagBar" role="group" aria-label="Filter projects by topic">
+      <button class="tag active" data-tag="all" aria-pressed="true">all</button>
+      <button class="tag" data-tag="security" aria-pressed="false">security</button>
+      <button class="tag" data-tag="ai" aria-pressed="false">applied-ai</button>
+      <button class="tag" data-tag="agents" aria-pressed="false">agents</button>
+      <button class="tag" data-tag="rust" aria-pressed="false">rust</button>
+      <button class="tag" data-tag="systems" aria-pressed="false">systems</button>
+      <button class="tag" data-tag="mlx" aria-pressed="false">mlx</button>
+      <button class="tag" data-tag="community" aria-pressed="false">community</button>
+    </div>
+    <div class="project-grid" id="projectGrid" aria-live="polite">
 
       <article class="project-card reveal" data-tags="security ai agents">
-        <div class="project-top">🔍</div>
+        <div class="project-top" aria-hidden="true">🔍</div>
         <h3>linuxir-agent</h3>
-        <p>Multi-agent Linux incident-response triage for the SANS "FIND EVIL!" hackathon. Every tool call passes a read-only gateway so evidence is architecturally protected — not just asked politely in a prompt.</p>
-        <p class="proves"><strong>Proves:</strong> AI agents, architecture thinking, security domain.</p>
+        <p>Multi-agent Linux DFIR triage, built for the SANS "FIND EVIL!" hackathon. Every tool call goes through one read-only <code>ToolGateway</code>, so the evidence can't be changed by design — not because a prompt asked nicely. Findings must cite tool output or an auditor agent drops them.</p>
+        <p class="proves"><strong>Proves:</strong> multi-agent design, guardrails enforced in code (with a spoliation test), Linux IR know-how.</p>
         <div class="project-tags"><span class="chip">security</span><span class="chip">ai</span><span class="chip">agents</span></div>
-        <a class="project-link" href="https://github.com/piranhap/linuxir-agent" target="_blank" rel="noopener">github.com/piranhap/linuxir-agent →</a>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/piranhap/linuxir-agent" target="_blank" rel="noopener">github.com/piranhap/linuxir-agent →</a>
+          <a class="project-link project-link--post" href="blog/linuxir-agent.html">write-up →</a>
+        </div>
       </article>
 
       <article class="project-card reveal" data-tags="ai mlx">
-        <div class="project-top">🦈</div>
+        <div class="project-top" aria-hidden="true">🦈</div>
         <h3>piranha-dork-1.5b</h3>
-        <p>Qwen2.5-1.5B fine-tune (MLX, 4-bit, ~869 MB) that writes better Google dorks. Small model, one sharp job — and it beats prompts 10x its size.</p>
-        <p class="proves"><strong>Proves:</strong> fine-tuning, quantization, shipping models to HF.</p>
+        <p>Qwen2.5-1.5B-Instruct, LoRA fine-tuned with MLX and shipped in 4-bit (~869 MB). One narrow job: turn a plain-English request into a Google dork — mostly for my hobby of hunting free AI credits.</p>
+        <p class="proves"><strong>Proves:</strong> LoRA fine-tuning with MLX, 4-bit models on Apple Silicon, publishing a model with a model card.</p>
         <div class="project-tags"><span class="chip">ai</span><span class="chip">mlx</span></div>
-        <a class="project-link" href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">huggingface.co/piranhap →</a>
+        <div class="project-links">
+          <a class="project-link" href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">huggingface.co/piranhap/piranha-dork-1.5b →</a>
+          <a class="project-link project-link--post" href="blog/fine-tuning-1-5b.html">write-up →</a>
+        </div>
       </article>
 
       <article class="project-card reveal" data-tags="rust systems">
-        <div class="project-top">🦴</div>
+        <div class="project-top" aria-hidden="true">🦴</div>
         <h3>opendotsync</h3>
-        <p>Dotfiles + shell history sync in Rust: versioned snapshots, three merge strategies, age end-to-end encryption, systemd/launchd timers. Systems thinking, hands-on.</p>
-        <p class="proves"><strong>Proves:</strong> Rust, systems design, ops maturity.</p>
+        <p>Dotfiles + shell history sync in Rust: versioned snapshots, three merge strategies, bash/zsh/fish history merged by timestamp, optional age encryption, and systemd/launchd timers so it just runs.</p>
+        <p class="proves"><strong>Proves:</strong> Rust, sync and merge design, encryption, cross-platform ops (Linux + macOS).</p>
         <div class="project-tags"><span class="chip">rust</span><span class="chip">systems</span></div>
-        <a class="project-link" href="https://github.com/piranhap/opendotsync" target="_blank" rel="noopener">github.com/piranhap/opendotsync →</a>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/piranhap/opendotsync" target="_blank" rel="noopener">github.com/piranhap/opendotsync →</a>
+          <a class="project-link project-link--post" href="blog/opendotsync.html">write-up →</a>
+        </div>
       </article>
 
       <article class="project-card reveal" data-tags="ai agents">
-        <div class="project-top">📚</div>
+        <div class="project-top" aria-hidden="true">📚</div>
         <h3>coursestack-mcp</h3>
-        <p>Local MCP server exposing CourseStack authoring tools so an AI assistant can draft typed lessons, labs and quizzes — including Spanish-language security courses.</p>
-        <p class="proves"><strong>Proves:</strong> MCP, tool design, teaching tooling.</p>
+        <p>Local MCP server that lets an AI assistant author courses on CourseStack through its REST API — content, chapters, lessons, quizzes. I built it for my hands-on Spanish-language security and Linux courses.</p>
+        <p class="proves"><strong>Proves:</strong> MCP server design, wrapping a REST API as tools, teaching tooling.</p>
         <div class="project-tags"><span class="chip">ai</span><span class="chip">agents</span></div>
-        <a class="project-link" href="https://github.com/piranhap/coursestack-mcp" target="_blank" rel="noopener">github.com/piranhap/coursestack-mcp →</a>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/piranhap/coursestack-mcp" target="_blank" rel="noopener">github.com/piranhap/coursestack-mcp →</a>
+          <a class="project-link project-link--post" href="blog/coursestack-mcp.html">write-up →</a>
+        </div>
       </article>
 
       <article class="project-card reveal" data-tags="community">
-        <div class="project-top">🌎</div>
+        <div class="project-top" aria-hidden="true">🌎</div>
         <h3>r/ciberseguridad</h3>
-        <p>Owner of the Spanish-speaking cybersecurity community on Reddit — resources org, FAQ, wiki, rules. Keeping a shared space running, in Spanish, at scale.</p>
-        <p class="proves"><strong>Proves:</strong> community leadership, bilingual reach.</p>
+        <p>I own r/ciberseguridad, a Spanish-speaking cybersecurity community on Reddit: resources, FAQ, wiki and rules. The job: keep it useful, welcoming, and free of gatekeeping.</p>
+        <p class="proves"><strong>Proves:</strong> community moderation, Spanish-language reach.</p>
         <div class="project-tags"><span class="chip">community</span></div>
-        <a class="project-link" href="https://reddit.com/r/ciberseguridad" target="_blank" rel="noopener">reddit.com/r/ciberseguridad →</a>
+        <a class="project-link" href="https://www.reddit.com/r/ciberseguridad/" target="_blank" rel="noopener">reddit.com/r/ciberseguridad →</a>
       </article>
 
-      <article class="project-card reveal" data-tags="community ai">
-        <div class="project-top">🎥</div>
-        <h3>Piranha-Sec (YouTube)</h3>
-        <p>Spanish-language security videos, including "Ciberseguridad explicada: ¡TODO lo que necesitas saber!". Turning bench notes into something watchable.</p>
-        <p class="proves"><strong>Proves:</strong> teaching, communication, ES/EN range.</p>
-        <div class="project-tags"><span class="chip">community</span><span class="chip">teaching</span></div>
+      <article class="project-card reveal" data-tags="community">
+        <div class="project-top" aria-hidden="true">🎥</div>
+        <h3>PiranhaSec (YouTube)</h3>
+        <p>Security explained in Spanish. Bench notes turned into something you can watch.</p>
+        <p class="proves"><strong>Proves:</strong> teaching, explaining technical things in Spanish.</p>
+        <div class="project-tags"><span class="chip">community</span></div>
         <a class="project-link" href="https://www.youtube.com/@piranha-0x7D" target="_blank" rel="noopener">youtube.com/@piranha-0x7D →</a>
       </article>
 
@@ -130,23 +157,23 @@
   <!-- SHARE: teaching & community -->
   <section id="share" class="section section-alt">
     <div class="section-head reveal">
-      <h2>$ cat ./share.txt <span class="t-comment"># teaching-forward, with receipts</span></h2>
-      <p>Not just what I build — where I hand it to people.</p>
+      <h2>$ cat ./share.txt <span class="t-comment"># teach it forward</span></h2>
+      <p>Building is half of it. The other half is handing it to people.</p>
     </div>
     <div class="linkedin-grid">
       <blockquote class="li-card reveal">
-        <p><strong>r/ciberseguridad</strong> — Spanish-speaking cybersecurity community I own. Resources, FAQ, wiki.</p>
-        <footer><span class="li-emoji">🌎</span> community · español</footer>
+        <p><strong>En español</strong> — r/ciberseguridad and PiranhaSec on YouTube. Security learning shouldn't depend on reading English well.</p>
+        <footer><span class="li-emoji" aria-hidden="true">🌎</span> community · español</footer>
       </blockquote>
       <blockquote class="li-card reveal">
-        <p><strong>Piranha-Sec on YouTube</strong> — security explained in Spanish, from zero to everything.</p>
-        <footer><span class="li-emoji">🎥</span> teaching · video</footer>
+        <p><strong>Blue Team Village</strong> — I volunteer with this community for defenders and people learning to defend.</p>
+        <footer><span class="li-emoji" aria-hidden="true">🛡️</span> volunteer · blue team</footer>
       </blockquote>
       <blockquote class="li-card reveal">
-        <p><strong>Blue Team Village &amp; 801 Labs</strong> — volunteer in defender learning and a Salt Lake City hackerspace.</p>
-        <footer><span class="li-emoji">🤝</span> community · SLC</footer>
+        <p><strong>801 Labs</strong> — Salt Lake City's hackerspace. I volunteer there and like being around people who build things.</p>
+        <footer><span class="li-emoji" aria-hidden="true">🤝</span> volunteer · SLC</footer>
       </blockquote>
-      <a class="li-more reveal" href="https://www.linkedin.com/in/dmunozp/" target="_blank" rel="noopener">More on LinkedIn → (932 followers)</a>
+      <a class="li-more reveal" href="https://www.linkedin.com/in/dmunozp/" target="_blank" rel="noopener">More on LinkedIn →</a>
     </div>
   </section>
 
@@ -157,20 +184,20 @@
       <p>What I learn, written down so it sticks.</p>
     </div>
     <div class="blog-list">
+      <a class="blog-card reveal" href="blog/coursestack-mcp.html">
+        <span class="blog-date">Dec 2026 · project note</span>
+        <h3>coursestack-mcp: letting an AI help me build courses</h3>
+        <p>A local MCP server so an assistant can do the structural work while I write the content — in Spanish.</p>
+      </a>
+      <a class="blog-card reveal" href="blog/opendotsync.html">
+        <span class="blog-date">Dec 2026 · project note</span>
+        <h3>opendotsync: syncing dotfiles and shell history in Rust</h3>
+        <p>Dotfiles are easy. Shell history from two machines at once is the fun part.</p>
+      </a>
       <a class="blog-card reveal" href="blog/linuxir-agent.html">
         <span class="blog-date">Nov 2026</span>
         <h3>LinuxIR Agent: AI that investigates without touching the evidence</h3>
-        <p>Why every tool call goes through one read-only gateway — and what the SANS hackathon taught me.</p>
-      </a>
-      <a class="blog-card reveal" href="blog/dork-like-a-pro.html">
-        <span class="blog-date">Oct 2026</span>
-        <h3>Dork Like a Pro: 10 Operators You're Not Using</h3>
-        <p>filetype, intitle, inurl and friends — the queryable-database view of Google.</p>
-      </a>
-      <a class="blog-card reveal" href="blog/fine-tuning-1-5b.html">
-        <span class="blog-date">Sep 2026</span>
-        <h3>What I Learned Fine-Tuning a 1.5B Model</h3>
-        <p>Small models punch above their weight. The recipe, the losses, the surprises.</p>
+        <p>Why I built it, why every tool call goes through one read-only gateway, and the honest scoreboard.</p>
       </a>
       <a class="blog-card-more reveal" href="blog/">All posts →</a>
     </div>
@@ -179,9 +206,9 @@
   <!-- CONTACT -->
   <section id="contact" class="section section-alt">
     <div class="contact-box reveal">
-      <p class="t-prompt" style="font-size:1.2rem;">$ cat ./now.txt</p>
+      <p class="t-prompt contact-prompt">$ cat ./now.txt</p>
       <h2>open to: collaboration · questions · pair-debugging</h2>
-      <p>Goal: learn it all, share what sticks. If you're hiring or building — say hi.</p>
+      <p>Learn it all, share what sticks. If you're building something or hiring — say hi. <span lang="es">También en español.</span></p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://www.linkedin.com/in/dmunozp/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/piranhap" target="_blank" rel="noopener">GitHub</a>
@@ -190,9 +217,10 @@
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="footer">
-    <p>© 2026 Daniel Munoz · piranha — builder, investigator, sharer · no gatekeeping</p>
+    <p>© 2026 Daniel Munoz · piranhap — builder, investigator, sharer · no gatekeeping</p>
   </footer>
 
   <script src="script.js"></script>

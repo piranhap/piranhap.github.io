@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coursestack-mcp: letting an AI help me build courses — Daniel Munoz</title>
+  <meta name="description" content="Project note on coursestack-mcp, a local MCP server that lets an AI assistant author CourseStack courses, built for Spanish-language security and Linux courses." />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../index.html" class="nav-logo">piranha@workshop:~$</a>
+    <ul class="nav-links nav-links--static">
+      <li><a href="../index.html#workbench">./workbench</a></li>
+      <li><a href="index.html">./blog</a></li>
+      <li><a href="../index.html#contact" class="nav-cta">contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+  <article class="post">
+    <p class="blog-date">Dec 2026</p>
+    <h1>coursestack-mcp: letting an AI help me build courses</h1>
+    <p class="post-meta">project note · MCP · teaching</p>
+    <p class="draft-note">// project note — what it does and how. The course itself deserves its own post.</p>
+    <!-- TODO(daniel): which course(s) you're building with it, and how the AI-assisted authoring actually feels. -->
+
+    <p>Teaching forward takes time, and a lot of that time is clicking around an authoring UI. <a href="https://github.com/piranhap/coursestack-mcp" target="_blank" rel="noopener">coursestack-mcp</a> is a local MCP server that lets an AI assistant do the structural work on <a href="https://coursestack.com" target="_blank" rel="noopener">CourseStack</a> through its REST API, so I can focus on the content. I built it for hands-on security and Linux courses <span lang="es">en español</span>.</p>
+
+    <h2>What it exposes</h2>
+    <p>A course is a <strong>content</strong> item → <strong>chapters</strong> → <strong>lessons and quizzes</strong>, and the tools follow that shape: list/get/create/update/move/delete for content, chapters and lessons, plus <code>get_course</code>.</p>
+
+    <h2>Lessons are typed blocks</h2>
+    <p>A lesson isn't one big blob of text. It's an ordered list of typed blocks, each with its own id: <code>text</code> (markdown), <code>video</code>, <code>code-playground</code>, <code>jupyter</code>, <code>aws-lab</code>, multiple-choice and free-text questions, and more. That structure is what makes it work well with an AI: the assistant can add a lab or a quiz question without rewriting the whole lesson.</p>
+
+    <h2>Running it</h2>
+    <p>It's Python with <code>uv</code>, runs locally over stdio, and registers with Claude Code as a user-scoped MCP server. Your API key stays in a local <code>.env</code>.</p>
+
+    <a class="post-back" href="index.html">← all posts</a>
+  </article>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Daniel Munoz · piranhap — builder, investigator, sharer · no gatekeeping</p>
+  </footer>
+</body>
+</html>

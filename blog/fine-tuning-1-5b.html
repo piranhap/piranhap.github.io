@@ -4,44 +4,60 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What I Learned Fine-Tuning a 1.5B Model — Daniel Munoz</title>
+  <meta name="description" content="Draft note on fine-tuning piranha-dork-1.5b, a Qwen2.5-1.5B-Instruct LoRA fine-tune with MLX that writes Google dorks." />
+  <meta name="theme-color" content="#0b0d12" />
   <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>" />
 </head>
 <body>
-  <nav class="nav">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
     <a href="../index.html" class="nav-logo">piranha@workshop:~$</a>
-    <ul class="nav-links" style="position:static;opacity:1;pointer-events:auto;transform:none;background:none;padding:0;flex-direction:row;">
-      <li><a href="../index.html#workbench">Projects</a></li>
-      <li><a href="index.html">Blog</a></li>
-      <li><a href="../index.html#contact" class="nav-cta">Contact</a></li>
+    <ul class="nav-links nav-links--static">
+      <li><a href="../index.html#workbench">./workbench</a></li>
+      <li><a href="index.html">./blog</a></li>
+      <li><a href="../index.html#contact" class="nav-cta">contact</a></li>
     </ul>
   </nav>
 
+  <main id="main">
   <article class="post">
-    <p class="blog-date">Oct 2026</p>
+    <p class="blog-date">Sep 2026</p>
     <h1>What I Learned Fine-Tuning a 1.5B Model</h1>
-    <p class="post-meta">8 min read · AI, fine-tuning</p>
+    <p class="post-meta">AI · fine-tuning · MLX</p>
+    <p class="draft-note">// draft note — the facts below are real; the full write-up is still coming.</p>
 
-    <p>Piranha Dork 1.5B is a Qwen2.5-1.5B-Instruct fine-tune that writes Google dorks. It's 869 MB. It outperforms my prompting tricks on models 10x its size. Here's how.</p>
+    <p><a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">piranha-dork-1.5b</a> is a small model with one job: you describe what you're looking for, it writes a Google dork. I built it because dorking for free AI credits is my hobby (<a href="dork-like-a-pro.html">see here</a>) and I wanted to learn fine-tuning on something I'd actually use.</p>
 
-    <h2>Data was everything</h2>
-    <p>Under 2,000 high-quality examples beat 50,000 mediocre ones. Every example is a query plus the dork it should produce — consistent formatting, no fluff. Garbage in, garbage out, always.</p>
-
-    <h2>Small models are focused models</h2>
-    <p>A 1.5B model can't hold a conversation about anything, so it doesn't try. For one narrow task, that narrowness is a feature: fewer ways to go wrong, faster inference, and it fits in memory everywhere.</p>
-
-    <h2>4-bit on Apple Silicon works</h2>
-    <p>MLX + 4-bit quantization made the whole thing runnable on a laptop. Quality loss was minimal on a task this structured — the model just needs to know operators, not the world.</p>
-
-    <h2>What surprised me</h2>
+    <h2>The actual recipe</h2>
     <ul>
-      <li>LoRA rank mattered less than example diversity.</li>
-      <li>Held-out eval on <em>real user queries</em> beat any benchmark I wrote myself.</li>
-      <li>The scariest failure mode wasn't bad dorks — it was silent formatting drift.</li>
+      <li><strong>Base:</strong> <code>mlx-community/Qwen2.5-1.5B-Instruct-4bit</code></li>
+      <li><strong>Method:</strong> LoRA with MLX — 600 iterations, 16 layers</li>
+      <li><strong>Data:</strong> 1,000 synthetic examples, generated with an AI (760 train / 240 validation)</li>
+      <li><strong>Format:</strong> plain <code>### Instruction:</code> / <code>### Response:</code> pairs</li>
+      <li><strong>Train loss:</strong> 2.5 → 0.16</li>
+      <li><strong>Result:</strong> 4-bit weights, about 869 MB</li>
     </ul>
 
-    <p>Full model: <a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">huggingface.co/piranhap/piranha-dork-1.5b</a>.</p>
+    <p>Honest take: it's not incredibly advanced. I had an AI generate the training data instead of hand-curating it. But it works end to end, it's published, and it's something I can build on.</p>
+
+    <h2>Things I learned (so far)</h2>
+    <ul>
+      <li><strong>The prompt format is part of the model.</strong> It was trained on the raw instruction format, not the chat template. Use the chat template and it gets confused. That one's in the model card for a reason.</li>
+      <li><strong>Low training loss is not "it works."</strong> 0.16 on synthetic data mostly tells me the model learned the shape of my examples. Whether the dorks are <em>good</em> is a different question.</li>
+      <li><strong>Small and narrow is fine.</strong> A 1.5B model doesn't need to know the world to write <code>site:</code> and <code>inurl:</code>. Under a gigabyte means it runs locally, for free.</li>
+    </ul>
+
+    <h2>What I still need to do</h2>
+    <p>A real evaluation. Right now there's no eval on the model card, so I'm not making claims about how it compares to anything. Next step is a held-out set of real requests and an honest comparison with just prompting a bigger model.</p>
+    <!-- TODO(daniel): add eval numbers once you have them. -->
 
     <a class="post-back" href="index.html">← all posts</a>
   </article>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Daniel Munoz · piranhap — builder, investigator, sharer · no gatekeeping</p>
+  </footer>
 </body>
 </html>

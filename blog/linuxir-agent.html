@@ -4,39 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LinuxIR Agent: AI that investigates without touching the evidence — Daniel Munoz</title>
+  <meta name="description" content="How LinuxIR Agent keeps AI agents from altering evidence during Linux incident-response triage, and how it actually did on a real dataset." />
+  <meta name="theme-color" content="#0b0d12" />
   <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>" />
 </head>
 <body>
-  <nav class="nav">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
     <a href="../index.html" class="nav-logo">piranha@workshop:~$</a>
-    <ul class="nav-links" style="position:static;opacity:1;pointer-events:auto;transform:none;background:none;padding:0;flex-direction:row;">
+    <ul class="nav-links nav-links--static">
       <li><a href="../index.html#workbench">./workbench</a></li>
       <li><a href="index.html">./blog</a></li>
       <li><a href="../index.html#contact" class="nav-cta">contact</a></li>
     </ul>
   </nav>
 
+  <main id="main">
   <article class="post">
     <p class="blog-date">Nov 2026</p>
     <h1>LinuxIR Agent: AI that investigates without touching the evidence</h1>
-    <p class="post-meta">6 min read · security, AI agents</p>
+    <p class="post-meta">security · DFIR · AI agents</p>
 
-    <p>Manually triaging a Linux compromise is slow. Letting an AI agent run shell commands against evidence is faster — and risky. You could alter what you're trying to investigate. That tension is the whole design of LinuxIR Agent.</p>
+    <p>Why I built this: I keep watching AI get better, and keep watching it get used to attack people — sadly including nonprofits and other organizations that can't afford a security team. I wanted to put AI to work on the defending side. The SANS "FIND EVIL!" hackathon was the right place for it, because people could look at the work and verify it.</p>
+    <p>So for the hackathon I built <a href="https://github.com/piranhap/linuxir-agent" target="_blank" rel="noopener">LinuxIR Agent</a>: a team of AI agents that triage a Linux compromise from a mounted evidence tree — disk contents, logs, memory images, packet captures — and write up what they find.</p>
+    <p>But letting an LLM run commands against evidence is exactly the kind of thing that makes a DFIR person nervous. If the tool changes what you're investigating, your investigation is worth less. So I started from one rule and built everything else around it: <strong>the agents must not be able to change the evidence.</strong></p>
 
-    <h2>Evidence protection as architecture, not prompt</h2>
-    <p>Every tool call passes through one dispatch chokepoint — <code>ToolGateway.dispatch()</code>. A code-level <code>ConstraintEnforcer</code> checks tool names, a read-only registry, and evidence-scope paths <em>before anything runs</em>. An agent can't accidentally write to evidence, because the path isn't allowed, not because the prompt asked nicely.</p>
-
-    <h2>Specialists, not a god-model</h2>
-    <p>Separate agents cover persistence, logs, memory, network, and threat intel. Then an auditor drops any finding not backed by cited tool output. No vibes-based findings — every claim has a receipt.</p>
-
-    <h2>What the SANS "FIND EVIL!" challenge taught me</h2>
+    <h2>The rule lives in code, not in the prompt</h2>
+    <p>Every tool call the model makes goes through one function, <code>ToolGateway.dispatch()</code>. Before anything runs, a <code>ConstraintEnforcer</code> checks the call and blocks it if:</p>
     <ul>
-      <li>Constraints in code catch what constraints in prompts don't.</li>
-      <li>Citations-otherwise-dropped was the single highest-leverage rule.</li>
-      <li>Speed matters in IR — the agent's job is to compress hours into minutes without lying.</li>
+      <li>the tool name looks like mutation (<code>write_</code>, <code>delete_</code>, <code>chmod_</code>…),</li>
+      <li>the tool isn't in the read-only registry,</li>
+      <li>a path resolves (via <code>realpath</code>, so <code>..</code> tricks don't work) outside the evidence scope,</li>
+      <li>the <code>bash_readonly</code> escape hatch tries a non-allowlisted binary, a redirect, or an in-place edit,</li>
+      <li>or an output flag like <code>-o</code> or <code>of=</code> shows up on a read-only tool.</li>
+    </ul>
+    <p>A prompt can say "please don't write to the evidence." Code can make it impossible. I wanted the second one. There's also a spoliation test that makes ten write/delete/modify attempts and asserts all ten are blocked and logged — <code>uv run linuxir spoliation-test</code> if you want to see it fail on purpose.</p>
+
+    <h2>Specialists, plus an auditor who says no</h2>
+    <p>Disk, log, memory and network specialists run in parallel, each behind its own gateway. Every finding has to quote the exact tool output it's based on. Then a separate auditor agent checks each finding against that output and drops anything that isn't supported. The report lists what got dropped and why — I'd rather see the agent's mistakes than have them quietly disappear.</p>
+    <p>Each tool call also has to carry a <em>hypothesis</em>, logged before it runs and compared with the outcome afterwards. Everything, allowed or blocked, ends up in a JSONL audit trail.</p>
+
+    <h2>How it actually did</h2>
+    <p>I measured it and wrote the results down in the repo, including the parts that aren't flattering:</p>
+    <ul>
+      <li>On two real-evidence runs: <strong>zero evidence mutations</strong>. The guardrail held.</li>
+      <li>Against the FOR577 dataset's ground truth, it reconstructed the Day-2 data-theft chain correctly.</li>
+      <li>It <strong>missed</strong> the Day-1 web compromise, the primary C2, the privilege-escalation mechanism, and the beaconing — and the auditor let one false positive through.</li>
+      <li>Recall and false-positive rates aren't quantified yet.</li>
+    </ul>
+    <p>So: the safety part works; the detective part has a lot of room to grow. Full write-ups are in <a href="https://github.com/piranhap/linuxir-agent/blob/main/docs/investigation/0002-for577-ground-truth.md" target="_blank" rel="noopener">INV-0002</a> and <a href="https://github.com/piranhap/linuxir-agent/blob/main/docs/investigation/0001-accuracy-report.md" target="_blank" rel="noopener">INV-0001</a>.</p>
+
+    <h2>What I'm taking with me</h2>
+    <ul>
+      <li>A guarantee you can test beats a guarantee you describe.</li>
+      <li>Making every finding cite its source makes the misses visible, which is the only way to fix them.</li>
     </ul>
 
     <a class="post-back" href="index.html">← all posts</a>
   </article>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Daniel Munoz · piranhap — builder, investigator, sharer · no gatekeeping</p>
+  </footer>
 </body>
 </html>
