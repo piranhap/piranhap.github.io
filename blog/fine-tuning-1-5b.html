@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What I Learned Fine-Tuning a 1.5B Model — Daniel Munoz</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">piranha@workshop:~$</a>
+    <ul class="nav-links" style="position:static;opacity:1;pointer-events:auto;transform:none;background:none;padding:0;flex-direction:row;">
+      <li><a href="../index.html#workbench">Projects</a></li>
+      <li><a href="index.html">Blog</a></li>
+      <li><a href="../index.html#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="post">
+    <p class="blog-date">Oct 2026</p>
+    <h1>What I Learned Fine-Tuning a 1.5B Model</h1>
+    <p class="post-meta">8 min read · AI, fine-tuning</p>
+
+    <p>Piranha Dork 1.5B is a Qwen2.5-1.5B-Instruct fine-tune that writes Google dorks. It's 869 MB. It outperforms my prompting tricks on models 10x its size. Here's how.</p>
+
+    <h2>Data was everything</h2>
+    <p>Under 2,000 high-quality examples beat 50,000 mediocre ones. Every example is a query plus the dork it should produce — consistent formatting, no fluff. Garbage in, garbage out, always.</p>
+
+    <h2>Small models are focused models</h2>
+    <p>A 1.5B model can't hold a conversation about anything, so it doesn't try. For one narrow task, that narrowness is a feature: fewer ways to go wrong, faster inference, and it fits in memory everywhere.</p>
+
+    <h2>4-bit on Apple Silicon works</h2>
+    <p>MLX + 4-bit quantization made the whole thing runnable on a laptop. Quality loss was minimal on a task this structured — the model just needs to know operators, not the world.</p>
+
+    <h2>What surprised me</h2>
+    <ul>
+      <li>LoRA rank mattered less than example diversity.</li>
+      <li>Held-out eval on <em>real user queries</em> beat any benchmark I wrote myself.</li>
+      <li>The scariest failure mode wasn't bad dorks — it was silent formatting drift.</li>
+    </ul>
+
+    <p>Full model: <a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">huggingface.co/piranhap/piranha-dork-1.5b</a>.</p>
+
+    <a class="post-back" href="index.html">← all posts</a>
+  </article>
+</body>
+</html>

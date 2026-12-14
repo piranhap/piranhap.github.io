@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinuxIR Agent: AI that investigates without touching the evidence — Daniel Munoz</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">piranha@workshop:~$</a>
+    <ul class="nav-links" style="position:static;opacity:1;pointer-events:auto;transform:none;background:none;padding:0;flex-direction:row;">
+      <li><a href="../index.html#workbench">./workbench</a></li>
+      <li><a href="index.html">./blog</a></li>
+      <li><a href="../index.html#contact" class="nav-cta">contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="post">
+    <p class="blog-date">Nov 2026</p>
+    <h1>LinuxIR Agent: AI that investigates without touching the evidence</h1>
+    <p class="post-meta">6 min read · security, AI agents</p>
+
+    <p>Manually triaging a Linux compromise is slow. Letting an AI agent run shell commands against evidence is faster — and risky. You could alter what you're trying to investigate. That tension is the whole design of LinuxIR Agent.</p>
+
+    <h2>Evidence protection as architecture, not prompt</h2>
+    <p>Every tool call passes through one dispatch chokepoint — <code>ToolGateway.dispatch()</code>. A code-level <code>ConstraintEnforcer</code> checks tool names, a read-only registry, and evidence-scope paths <em>before anything runs</em>. An agent can't accidentally write to evidence, because the path isn't allowed, not because the prompt asked nicely.</p>
+
+    <h2>Specialists, not a god-model</h2>
+    <p>Separate agents cover persistence, logs, memory, network, and threat intel. Then an auditor drops any finding not backed by cited tool output. No vibes-based findings — every claim has a receipt.</p>
+
+    <h2>What the SANS "FIND EVIL!" challenge taught me</h2>
+    <ul>
+      <li>Constraints in code catch what constraints in prompts don't.</li>
+      <li>Citations-otherwise-dropped was the single highest-leverage rule.</li>
+      <li>Speed matters in IR — the agent's job is to compress hours into minutes without lying.</li>
+    </ul>
+
+    <a class="post-back" href="index.html">← all posts</a>
+  </article>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Running 4-bit Models on a Mac with MLX — Daniel Munoz</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">piranha@workshop:~$</a>
+    <ul class="nav-links" style="position:static;opacity:1;pointer-events:auto;transform:none;background:none;padding:0;flex-direction:row;">
+      <li><a href="../index.html#workbench">Projects</a></li>
+      <li><a href="index.html">Blog</a></li>
+      <li><a href="../index.html#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="post">
+    <p class="blog-date">Sep 2026</p>
+    <h1>Running 4-bit Models on a Mac with MLX</h1>
+    <p class="post-meta">6 min read · MLX, Apple Silicon</p>
+
+    <p>Apple Silicon shares memory between CPU and GPU, and MLX is built for exactly that. The result: quantized models that run quietly, fast, and without a discrete GPU.</p>
+
+    <h2>Why 4-bit</h2>
+    <p>A 1.5B model at 4-bit is under a gigabyte. A 7B model fits comfortably on most Macs. The quality hit is small on structured tasks and noticeable on open-ended chat — know which side your task falls on.</p>
+
+    <h2>Practical limits</h2>
+    <ul>
+      <li>Context length eats memory fast; cap it deliberately.</li>
+      <li>Batch size 1 is usually optimal for single-user inference.</li>
+      <li>Watch unified memory pressure — the swap killer is silent.</li>
+    </ul>
+
+    <h2>The takeaway</h2>
+    <p>You don't need a cloud GPU to ship useful AI features. For dork generation, small local models are instant, free, and private. That's the whole pitch.</p>
+
+    <a class="post-back" href="index.html">← all posts</a>
+  </article>
+</body>
+</html>

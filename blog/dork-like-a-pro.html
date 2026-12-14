@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dork Like a Pro — Daniel Munoz</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">piranha@workshop:~$</a>
+    <ul class="nav-links" style="position:static;opacity:1;pointer-events:auto;transform:none;background:none;padding:0;flex-direction:row;">
+      <li><a href="../index.html#workbench">Projects</a></li>
+      <li><a href="index.html">Blog</a></li>
+      <li><a href="../index.html#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <article class="post">
+    <p class="blog-date">Nov 2026</p>
+    <h1>Dork Like a Pro: 10 Operators You're Not Using</h1>
+    <p class="post-meta">5 min read · search, google dorks</p>
+
+    <p>Most people type three words into Google and call it research. Dorks are how you turn Google into a queryable database. Here are the operators I reach for constantly.</p>
+
+    <h2>1. The classics</h2>
+    <ul>
+      <li><code>site:</code> — search one domain: <code>site:github.com mlx quantization</code></li>
+      <li><code>filetype:</code> — find PDFs, notebooks, datasets: <code>filetype:pdf "free tokens"</code></li>
+      <li><code>intitle:</code> — title must contain: <code>intitle:dork guide</code></li>
+      <li><code>inurl:</code> — URL must contain: <code>inurl:blog pricing credits</code></li>
+    </ul>
+
+    <h2>2. The underrated ones</h2>
+    <p><code>before:</code> and <code>after:</code> pin results to dates — perfect for finding what's actually current in a fast-moving field like AI. <code>allintitle:</code> ANDs multiple words in titles. <code>related:</code> finds competitors to any site. <code>cache:</code> resurrects dead pages. <code>""</code> quotes force exact phrases, and combining several of these gets you embarrassingly close to SQL.</p>
+
+    <h2>3. My favorite recipe</h2>
+    <p>Finding free AI tokens:</p>
+    <p><code>(free OR promo OR credit) (ai OR api) (token OR credits) inurl:pricing after:2026-06-01</code></p>
+    <p>This single dork has saved me an estimated <strong>$4,000</strong> in API costs this year. The rest of this post breaks down variants for each provider.</p>
+
+    <a class="post-back" href="index.html">← all posts</a>
+  </article>
+</body>
+</html>
