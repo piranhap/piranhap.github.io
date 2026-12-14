@@ -6,6 +6,10 @@
   <title>TITLE — Daniel Munoz</title>
   <meta name="description" content="ONE-SENTENCE DESCRIPTION" />
   <meta name="theme-color" content="#0b0d12" />
+  <meta name="date" content="YYYY-MM-DD" />
+  <meta name="kind" content="bench log" />
+  <meta name="summary" content="ONE-LINE SUMMARY FOR THE POST CARD" />
+  <link rel="alternate" type="application/rss+xml" title="Daniel Munoz — blog" href="../feed.xml" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>" />
 </head>
@@ -23,22 +27,22 @@
   <main id="main">
   <article class="post">
     <!--
-      POST TEMPLATE (files starting with _ are not published by GitHub Pages)
-      To publish: copy to blog/<slug>.html, fill it in, then add a card to
-        1. blog/index.html (top of the list)
-        2. index.html #blog (keep the 3 newest)
-        3. if it's about a project: the "write-up →" link on that project card
-      Pick a format. Short and real beats long and polished.
-        - bench log:     Symptom / Root cause / Fix / Why it matters   (one problem, 5-10 min to write)
-        - project note:  what it is / how it works / what I'd change   (one per project, always)
-        - build log:     what I did this week / what broke / next       (ongoing projects)
-      Mark unfinished posts with the draft-note line instead of padding them.
+      POST TEMPLATE (files starting with _ are never listed or deployed)
+      Easiest: python3 tools/site.py new "My title" --format bench|project|build
+      That copies this file, fills in the date/title, and updates the post lists + feed.xml.
+      Formats. Short and real beats long and polished:
+        - bench log:     Symptom / Root cause / Fix / Why it matters   (one problem, 5-10 min)
+        - project note:  why / how it works / what I'd change          (one per project, always)
+        - build log:     what I did / what broke / next                (ongoing projects)
+      Edited the date, title or summary later? Run: python3 tools/site.py sync
+      Unfinished? Keep the draft-note line instead of padding the post.
     -->
     <p class="blog-date">MON YYYY</p>
     <h1>TITLE</h1>
     <p class="post-meta">bench log · TAG · TAG</p>
     <p class="draft-note">// draft note — delete this line when it's done.</p>
 
+    <!-- body:start -->
     <h2>Symptom</h2>
     <p>What I saw.</p>
 
@@ -50,6 +54,7 @@
 
     <h2>Why it matters</h2>
     <p>The lesson, in one or two sentences.</p>
+    <!-- body:end -->
 
     <a class="post-back" href="index.html">← all posts</a>
   </article>

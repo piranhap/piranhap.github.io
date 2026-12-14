@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Daniel Munoz — notes from the bench</title>
+    <link>https://piranhap.github.io/</link>
+    <description>Builder notes: security, DFIR, systems, small models. Learn it all · teach it forward · no gatekeeping.</description>
+    <language>en</language>
+    <item>
+      <title>coursestack-mcp: letting an AI help me build courses</title>
+      <link>https://piranhap.github.io/blog/coursestack-mcp.html</link>
+      <guid>https://piranhap.github.io/blog/coursestack-mcp.html</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A local MCP server so an assistant can do the structural work while I write the content — in Spanish.</description>
+    </item>
+    <item>
+      <title>opendotsync: syncing dotfiles and shell history in Rust</title>
+      <link>https://piranhap.github.io/blog/opendotsync.html</link>
+      <guid>https://piranhap.github.io/blog/opendotsync.html</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Dotfiles are easy. Shell history from two machines at once is the fun part.</description>
+    </item>
+    <item>
+      <title>LinuxIR Agent: AI that investigates without touching the evidence</title>
+      <link>https://piranhap.github.io/blog/linuxir-agent.html</link>
+      <guid>https://piranhap.github.io/blog/linuxir-agent.html</guid>
+      <pubDate>Sun, 01 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Why I built it, why every tool call goes through one read-only gateway, and the honest scoreboard from a real dataset.</description>
+    </item>
+    <item>
+      <title>Dork Like a Pro: the operators I actually use</title>
+      <link>https://piranhap.github.io/blog/dork-like-a-pro.html</link>
+      <guid>https://piranhap.github.io/blog/dork-like-a-pro.html</guid>
+      <pubDate>Thu, 01 Oct 2026 12:00:00 +0000</pubDate>
+      <description>My weird hobby is Google-dorking for free AI credits. Here&#x27;s the toolkit.</description>
+    </item>
+    <item>
+      <title>What I Learned Fine-Tuning a 1.5B Model</title>
+      <link>https://piranhap.github.io/blog/fine-tuning-1-5b.html</link>
+      <guid>https://piranhap.github.io/blog/fine-tuning-1-5b.html</guid>
+      <pubDate>Tue, 01 Sep 2026 12:00:00 +0000</pubDate>
+      <description>The real recipe behind piranha-dork-1.5b, and what I still need to check.</description>
+    </item>
+    <item>
+      <title>Running 4-bit Models on a Mac with MLX</title>
+      <link>https://piranhap.github.io/blog/mlx-on-mac.html</link>
+      <guid>https://piranhap.github.io/blog/mlx-on-mac.html</guid>
+      <pubDate>Sat, 01 Aug 2026 12:00:00 +0000</pubDate>
+      <description>A short note on keeping a tiny model local. The longer version is still in my notebook.</description>
+    </item>
+  </channel>
+</rss>
