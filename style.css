@@ -134,7 +134,13 @@ body {
 .section-head p { color: var(--text-dim); }
 
 /* ============ TAG BAR ============ */
-.tag-bar { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.tag-bar { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 2rem; }
+.tag-row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.tag-row-label {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .78rem;
+  color: var(--text-dim); min-width: 4.5rem;
+}
+.tag-row-label::before { content: "--"; color: var(--accent); }
 .tag {
   padding: .4rem 1rem; border-radius: 999px; cursor: pointer;
   background: var(--card); color: var(--text-dim);
@@ -175,6 +181,10 @@ body {
   padding: .25rem .6rem; border-radius: 999px;
   background: rgba(139,92,246,.15); color: #c4b5fd;
   text-transform: uppercase;
+}
+.chip--role {
+  background: transparent; color: var(--accent);
+  border: 1px solid rgba(110,231,183,.35); text-transform: none; letter-spacing: 0;
 }
 .project-link { color: var(--accent); text-decoration: none; font-weight: 700; font-size: .9rem; }
 .project-link:hover { text-decoration: underline; }

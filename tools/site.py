@@ -13,13 +13,22 @@ Commands:
                                            [--slug my-post] [--summary "..."]
         Create blog/<slug>.html from blog/_template.html, then run sync.
 
+    python3 tools/site.py project "name" --link URL --skills ai,python
+                                         --roles ai-engineering [--icon 🧪]
+                                         [--kind project|community] [--post]
+        Add a project to projects.json (description/proves left as TODO for
+        you to fill in). --post also creates a project-note blog post and
+        links it as the write-up.
+
     python3 tools/site.py sync
         Regenerate the post list in blog/index.html, the 3 latest posts on
-        index.html, and feed.xml from the posts' metadata.
+        index.html, feed.xml, and the project cards + skill/role filters on
+        index.html (from projects.json).
 
     python3 tools/site.py check
         What CI runs: HTML is well-formed, internal links resolve, every post
-        has its metadata, and the generated parts are up to date.
+        has its metadata, projects.json is valid with no TODOs left, and the
+        generated parts are up to date.
 
     python3 tools/site.py build [OUT_DIR]
         Copy only the public files into OUT_DIR (default: _site) for deploy.
@@ -31,6 +40,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import html
+import json
 import re
 import shutil
 import sys
@@ -40,6 +50,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BLOG = ROOT / "blog"
+PROJECTS = ROOT / "projects.json"
+PROJECT_KINDS = ("project", "community")
 SITE_URL = "https://piranhap.github.io/"
 FEED_TITLE = "Daniel Munoz — notes from the bench"
 FEED_DESC = "Builder notes: security, DFIR, systems, small models. Learn it all · teach it forward · no gatekeeping."
@@ -170,7 +182,7 @@ def replace_region(text: str, name: str, body: str, path: Path) -> str:
     pat = re.compile(rf"(<!-- {name}:start[^>]*-->\n)(.*?)(\s*<!-- {name}:end -->)", re.S)
     if not pat.search(text):
         sys.exit(f"error: {path.relative_to(ROOT)} is missing the <!-- {name}:start/end --> markers")
-    return pat.sub(lambda m: m.group(1) + body.rstrip("\n") + m.group(3), text, count=1)
+    return pat.sub(lambda m: m.group(1) + body.rstrip("\n") + "\n" + m.group(3).lstrip("\n"), text, count=1)
 
 
 def render_feed(posts: list[Post]) -> str:
@@ -200,6 +212,93 @@ def render_feed(posts: list[Post]) -> str:
     )
 
 
+# ---------------------------------------------------------------- projects
+
+def load_projects() -> tuple[dict, list[str], list[str]]:
+    """Return (data, errors, todos). Errors break sync; TODOs only fail check."""
+    data = json.loads(PROJECTS.read_text(encoding="utf-8"))
+    errors, todos = [], []
+    skills = {t["key"]: t["label"] for t in data.get("skills", [])}
+    roles = {t["key"]: t["label"] for t in data.get("roles", [])}
+    for key in skills.keys() & roles.keys():
+        errors.append(f'"{key}" is both a skill and a role; keys must be unique')
+    seen = set()
+    for i, p in enumerate(data.get("projects", [])):
+        name = p.get("name") or f"projects[{i}]"
+        where = f"projects.json: {name}"
+        if name in seen:
+            errors.append(f"{where}: duplicate name")
+        seen.add(name)
+        for field in ("name", "icon", "description", "proves", "link"):
+            if not str(p.get(field, "")).strip():
+                errors.append(f"{where}: missing {field}")
+        if p.get("kind") not in PROJECT_KINDS:
+            errors.append(f"{where}: kind must be one of {', '.join(PROJECT_KINDS)}")
+        if not re.match(r"^https?://", p.get("link", "")):
+            errors.append(f"{where}: link must be an http(s) URL")
+        for field, known in (("skills", skills), ("roles", roles)):
+            tags = p.get(field) or []
+            if not tags:
+                errors.append(f"{where}: needs at least one of {field}")
+            for t in tags:
+                if t not in known:
+                    errors.append(f'{where}: unknown {field[:-1]} "{t}" (add it to the "{field}" list first; known: {", ".join(known)})')
+        w = p.get("writeup")
+        if w and not (ROOT / w).exists():
+            errors.append(f"{where}: writeup {w} does not exist")
+        for field, value in p.items():
+            if isinstance(value, str) and "TODO" in value:
+                todos.append(f"{where}: {field} still has a TODO")
+    return data, errors, todos
+
+
+def link_text(url: str) -> str:
+    return re.sub(r"^https?://(www\.)?", "", url).rstrip("/") + " →"
+
+
+def render_filters(data: dict) -> str:
+    used = {t for p in data["projects"] for t in p["skills"] + p["roles"]}
+    out = []
+    # roles first: that's what someone hiring filters by
+    for field, label in (("roles", "role"), ("skills", "skill")):
+        buttons = []
+        if field == "roles":
+            buttons.append('        <button class="tag active" data-tag="all" aria-pressed="true">all</button>\n')
+        for t in data[field]:
+            if t["key"] in used:
+                buttons.append(f'        <button class="tag" data-tag="{t["key"]}" aria-pressed="false">{html.escape(t["label"])}</button>\n')
+        out.append(
+            f'      <div class="tag-row" role="group" aria-label="Filter projects by {label}">\n'
+            f'        <span class="tag-row-label">{field}</span>\n'
+            + "".join(buttons) +
+            "      </div>\n")
+    return "".join(out)
+
+
+def render_project(p: dict, data: dict) -> str:
+    e = html.escape
+    skills = {t["key"]: t["label"] for t in data["skills"]}
+    roles = {t["key"]: t["label"] for t in data["roles"]}
+    tags = " ".join(p["skills"] + p["roles"])
+    skill_chips = "".join(f'<span class="chip">{e(skills[t])}</span>' for t in p["skills"])
+    role_chips = "".join(f'<span class="chip chip--role">{e(roles[t])}</span>' for t in p["roles"])
+    links = f'          <a class="project-link" href="{e(p["link"])}" target="_blank" rel="noopener">{e(link_text(p["link"]))}</a>\n'
+    if p.get("writeup"):
+        links += f'          <a class="project-link project-link--post" href="{e(p["writeup"])}">write-up →</a>\n'
+    # description and proves may contain inline HTML (e.g. <code>) on purpose
+    return (
+        f'      <article class="project-card reveal" data-tags="{e(tags)}">\n'
+        f'        <div class="project-top" aria-hidden="true">{p["icon"]}</div>\n'
+        f'        <h3>{e(p["name"], quote=False)}</h3>\n'
+        f'        <p>{p["description"]}</p>\n'
+        f'        <p class="proves"><strong>Proves:</strong> {p["proves"]}</p>\n'
+        f'        <div class="project-tags" aria-label="Skills">{skill_chips}</div>\n'
+        f'        <div class="project-tags" aria-label="Roles">{role_chips}</div>\n'
+        f'        <div class="project-links">\n{links}        </div>\n'
+        f'      </article>\n'
+    )
+
+
 def generated() -> dict[Path, str]:
     """Return {path: expected full content} for every generated file."""
     posts = load_posts()
@@ -214,10 +313,19 @@ def generated() -> dict[Path, str]:
     out[idx] = replace_region(
         idx.read_text(encoding="utf-8"), "posts",
         "".join(card(p, href_prefix="", heading="h2") for p in posts), idx)
+    data, errors, _ = load_projects()
+    if errors:
+        print("\n".join(f"error: {e}" for e in errors), file=sys.stderr)
+        sys.exit(1)
     home = ROOT / "index.html"
-    out[home] = replace_region(
-        home.read_text(encoding="utf-8"), "latest",
+    text = home.read_text(encoding="utf-8")
+    text = replace_region(text, "latest",
         "".join(card(p, href_prefix="blog/", heading="h3", extra_class="reveal") for p in posts[:LATEST_ON_HOME]), home)
+    text = replace_region(text, "filters", render_filters(data), home)
+    text = replace_region(text, "projects", "\n".join(render_project(p, data) for p in data["projects"]), home)
+    n = sum(1 for p in data["projects"] if p["kind"] == "project")
+    text = re.sub(r'(<span class="stat-num" data-stat="projects">)\d+(</span>)', rf"\g<1>{n}\g<2>", text)
+    out[home] = text
     out[ROOT / "feed.xml"] = render_feed(posts)
     return out
 
@@ -225,6 +333,8 @@ def generated() -> dict[Path, str]:
 # ---------------------------------------------------------------- commands
 
 def cmd_sync(_args) -> None:
+    for todo in load_projects()[2]:
+        print(f"warning: {todo} (check/CI will fail until it's filled in)")
     for path, content in generated().items():
         old = path.read_text(encoding="utf-8") if path.exists() else None
         if old != content:
@@ -315,6 +425,7 @@ def cmd_check(_args) -> None:
                 problems.append(f"{rel}: links to unpublished file {href}")
             elif frag and dest in ids and frag not in ids[dest]:
                 problems.append(f"{rel}: missing anchor {href}")
+    problems += load_projects()[2]
     for path, content in generated().items():
         if not path.exists() or path.read_text(encoding="utf-8") != content:
             problems.append(f"{path.relative_to(ROOT)}: out of date — run `python3 tools/site.py sync`")
@@ -322,6 +433,51 @@ def cmd_check(_args) -> None:
         print("\n".join(problems), file=sys.stderr)
         sys.exit(f"check failed: {len(problems)} problem(s)")
     print(f"check ok: {len(pages)} pages, {len(load_posts())} posts")
+
+
+def save_projects(data: dict) -> None:
+    PROJECTS.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def cmd_project(args) -> None:
+    data, errors, _ = load_projects()
+    if errors:
+        sys.exit("\n".join(f"error: {e}" for e in errors))
+    if any(p["name"] == args.name for p in data["projects"]):
+        sys.exit(f'error: a project named "{args.name}" already exists in projects.json')
+    split = lambda v: [t.strip() for t in (v or "").split(",") if t.strip()]
+    entry = {
+        "name": args.name,
+        "kind": args.kind,
+        "icon": args.icon,
+        "description": "TODO: what it is and what's interesting about it, in two or three sentences.",
+        "proves": "TODO: skills someone can verify from the link.",
+        "skills": split(args.skills),
+        "roles": split(args.roles),
+        "link": args.link,
+    }
+    for field in ("skills", "roles"):
+        known = [t["key"] for t in data[field]]
+        bad = [t for t in entry[field] if t not in known]
+        if bad or not entry[field]:
+            sys.exit(f"error: --{field} needs keys from projects.json ({', '.join(known)}); "
+                     f"got {', '.join(bad) or 'nothing'}. Add new ones to the \"{field}\" list first.")
+    if not re.match(r"^https?://", args.link):
+        sys.exit("error: --link must be an http(s) URL")
+    if args.post:
+        slug = slugify(args.name)
+        args.title, args.format, args.slug = args.name, "project", slug
+        args.summary = f"Project note on {args.name}."
+        entry["writeup"] = f"blog/{slug}.html"
+        # write the post first so the writeup path exists when sync validates it
+        data["projects"].append(entry)
+        save_projects(data)
+        cmd_new(args)
+    else:
+        data["projects"].append(entry)
+        save_projects(data)
+        cmd_sync(args)
+    print(f'added "{args.name}" to projects.json; fill in description + proves, then run sync')
 
 
 def cmd_build(args) -> None:
@@ -349,7 +505,16 @@ def main() -> None:
     n.add_argument("--slug")
     n.add_argument("--summary")
     n.set_defaults(func=cmd_new)
-    sub.add_parser("sync", help="regenerate post lists and feed.xml").set_defaults(func=cmd_sync)
+    pr = sub.add_parser("project", help="add a project card to projects.json")
+    pr.add_argument("name")
+    pr.add_argument("--link", required=True, help="repo / model / site URL")
+    pr.add_argument("--skills", required=True, help="comma-separated skill keys from projects.json")
+    pr.add_argument("--roles", required=True, help="comma-separated role keys from projects.json")
+    pr.add_argument("--icon", default="🧪")
+    pr.add_argument("--kind", choices=PROJECT_KINDS, default="project")
+    pr.add_argument("--post", action="store_true", help="also create a project-note blog post")
+    pr.set_defaults(func=cmd_project)
+    sub.add_parser("sync", help="regenerate post lists, feed.xml and project cards").set_defaults(func=cmd_sync)
     sub.add_parser("check", help="validate HTML, links and generated files").set_defaults(func=cmd_check)
     b = sub.add_parser("build", help="copy public files to OUT_DIR for deploy")
     b.add_argument("out_dir", nargs="?", default="_site")

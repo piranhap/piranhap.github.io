@@ -1,0 +1,295 @@
+{
+  "skills": [
+    {
+      "key": "security",
+      "label": "security"
+    },
+    {
+      "key": "ai",
+      "label": "applied-ai"
+    },
+    {
+      "key": "agents",
+      "label": "agents"
+    },
+    {
+      "key": "mlx",
+      "label": "mlx"
+    },
+    {
+      "key": "mcp",
+      "label": "mcp"
+    },
+    {
+      "key": "python",
+      "label": "python"
+    },
+    {
+      "key": "rust",
+      "label": "rust"
+    },
+    {
+      "key": "cloud",
+      "label": "cloud / SaaS"
+    },
+    {
+      "key": "linux",
+      "label": "linux"
+    },
+    {
+      "key": "windows",
+      "label": "windows"
+    },
+    {
+      "key": "systems",
+      "label": "systems"
+    },
+    {
+      "key": "teaching",
+      "label": "teaching"
+    },
+    {
+      "key": "community",
+      "label": "community"
+    }
+  ],
+  "roles": [
+    {
+      "key": "ai-engineering",
+      "label": "AI engineering"
+    },
+    {
+      "key": "founding-engineer",
+      "label": "founding engineer"
+    },
+    {
+      "key": "forward-deployed",
+      "label": "forward-deployed (FDE)"
+    },
+    {
+      "key": "security-engineering",
+      "label": "security engineering"
+    },
+    {
+      "key": "incident-response",
+      "label": "DFIR / IR"
+    },
+    {
+      "key": "devops",
+      "label": "DevOps / platform"
+    },
+    {
+      "key": "devrel",
+      "label": "education / devrel"
+    }
+  ],
+  "projects": [
+    {
+      "name": "linuxir-agent",
+      "kind": "project",
+      "icon": "🔍",
+      "description": "Multi-agent Linux DFIR triage, built for the SANS \"FIND EVIL!\" hackathon. Every tool call goes through one read-only <code>ToolGateway</code>, so the evidence can't be changed by design — not because a prompt asked nicely. Findings must cite tool output or an auditor agent drops them.",
+      "proves": "multi-agent design, guardrails enforced in code (with a spoliation test), Linux IR know-how.",
+      "skills": [
+        "security",
+        "ai",
+        "agents",
+        "python",
+        "linux"
+      ],
+      "roles": [
+        "ai-engineering",
+        "founding-engineer",
+        "forward-deployed",
+        "security-engineering",
+        "incident-response"
+      ],
+      "link": "https://github.com/piranhap/linuxir-agent",
+      "writeup": "blog/linuxir-agent.html"
+    },
+    {
+      "name": "workspace_analyzer",
+      "kind": "project",
+      "icon": "🛡️",
+      "description": "Pulls Google Workspace admin audit logs through the Admin SDK Reports API and has Gemini flag suspicious activity: odd logins, privilege escalation, data leaving through Drive, unusual API token grants. A setup script handles the GCP project, service account and <code>.env</code>, and walks you through the one manual step.",
+      "proves": "LLM-assisted detection on real audit logs, Google Admin SDK + service-account auth, automating a fiddly setup for someone else's environment.",
+      "skills": [
+        "security",
+        "ai",
+        "python",
+        "cloud"
+      ],
+      "roles": [
+        "ai-engineering",
+        "forward-deployed",
+        "security-engineering",
+        "incident-response"
+      ],
+      "link": "https://github.com/piranhap/workspace_analyzer"
+    },
+    {
+      "name": "piranha-dork-1.5b",
+      "kind": "project",
+      "icon": "🦈",
+      "description": "Qwen2.5-1.5B-Instruct, LoRA fine-tuned with MLX and shipped in 4-bit (~869 MB). One narrow job: turn a plain-English request into a Google dork — mostly for my hobby of hunting free AI credits.",
+      "proves": "LoRA fine-tuning with MLX, 4-bit models on Apple Silicon, publishing a model with a model card.",
+      "skills": [
+        "ai",
+        "mlx",
+        "python"
+      ],
+      "roles": [
+        "ai-engineering"
+      ],
+      "link": "https://huggingface.co/piranhap/piranha-dork-1.5b",
+      "writeup": "blog/fine-tuning-1-5b.html"
+    },
+    {
+      "name": "coursestack-mcp",
+      "kind": "project",
+      "icon": "📚",
+      "description": "Local MCP server that lets an AI assistant author courses on CourseStack through its REST API — content, chapters, lessons, quizzes. I built it for my hands-on Spanish-language security and Linux courses.",
+      "proves": "MCP server design, wrapping a REST API as tools, teaching tooling.",
+      "skills": [
+        "ai",
+        "agents",
+        "mcp",
+        "python"
+      ],
+      "roles": [
+        "ai-engineering",
+        "forward-deployed",
+        "devrel"
+      ],
+      "link": "https://github.com/piranhap/coursestack-mcp",
+      "writeup": "blog/coursestack-mcp.html"
+    },
+    {
+      "name": "curated-project-course",
+      "kind": "project",
+      "icon": "🧭",
+      "description": "A reusable Hermes Agent skill that turns scattered courses, videos, repos and articles into one practical course built around a real deliverable: it sorts core material from the parking lot, checks claims against primary sources, and verifies the finished course.",
+      "proves": "agent skill design, structured multi-step workflows for AI, teaching tooling.",
+      "skills": [
+        "ai",
+        "agents",
+        "teaching"
+      ],
+      "roles": [
+        "ai-engineering",
+        "devrel"
+      ],
+      "link": "https://github.com/piranhap/curated-project-course"
+    },
+    {
+      "name": "opendotsync",
+      "kind": "project",
+      "icon": "🦴",
+      "description": "Dotfiles + shell history sync in Rust: versioned snapshots, three merge strategies, bash/zsh/fish history merged by timestamp, optional age encryption, and systemd/launchd timers so it just runs.",
+      "proves": "Rust, sync and merge design, encryption, cross-platform ops (Linux + macOS).",
+      "skills": [
+        "rust",
+        "systems"
+      ],
+      "roles": [
+        "founding-engineer",
+        "devops"
+      ],
+      "link": "https://github.com/piranhap/opendotsync",
+      "writeup": "blog/opendotsync.html"
+    },
+    {
+      "name": "python-project-checklist",
+      "kind": "project",
+      "icon": "🐍",
+      "description": "A 2026 refresh of codingjerk's Python project checklist, written for people doing it for the first time: uv, ruff, type checking, pre-commit, CI, Trusted Publishing and supply-chain hardening. Organized as a menu (baseline / recommended / situational), not a rulebook.",
+      "proves": "modern Python tooling, supply-chain awareness, explaining things to beginners.",
+      "skills": [
+        "python",
+        "security",
+        "teaching"
+      ],
+      "roles": [
+        "devops",
+        "devrel"
+      ],
+      "link": "https://github.com/piranhap/python-project-checklist"
+    },
+    {
+      "name": "dotfiles-contribute",
+      "kind": "project",
+      "icon": "🔀",
+      "description": "Git setup that DevPod applies to every new open-source contribution workspace: a no-reply identity, a global ignore so local dev files never land in a PR, and fork-workflow aliases like <code>git issue 220</code> and <code>git refresh</code>.",
+      "proves": "dev-environment automation, the git fork workflow, open-source hygiene.",
+      "skills": [
+        "systems",
+        "linux"
+      ],
+      "roles": [
+        "devops"
+      ],
+      "link": "https://github.com/piranhap/dotfiles-contribute"
+    },
+    {
+      "name": "CVE-2013-3900 remediation",
+      "kind": "project",
+      "icon": "🩹",
+      "description": "PowerShell script that applies the registry fix for CVE-2013-3900 (WinVerifyTrust signature validation), with an undo option in case it breaks something in your environment.",
+      "proves": "Windows vulnerability remediation, shipping a fix with a rollback path.",
+      "skills": [
+        "security",
+        "windows"
+      ],
+      "roles": [
+        "security-engineering"
+      ],
+      "link": "https://github.com/piranhap/CVE-2013-3900_Remediation_PowerShell"
+    },
+    {
+      "name": "linux-starter",
+      "kind": "project",
+      "icon": "🐧",
+      "description": "A long, friendly wall of text on getting started with Linux: the terminal, desktop environments, and running a VM so you can break things safely. Written for people who are curious but a little intimidated.",
+      "proves": "teaching beginners, writing without gatekeeping.",
+      "skills": [
+        "linux",
+        "teaching"
+      ],
+      "roles": [
+        "devrel"
+      ],
+      "link": "https://github.com/piranhap/linux-starter"
+    },
+    {
+      "name": "r/ciberseguridad",
+      "kind": "community",
+      "icon": "🌎",
+      "description": "I own r/ciberseguridad, a Spanish-speaking cybersecurity community on Reddit: resources, FAQ, wiki and rules. The job: keep it useful, welcoming, and free of gatekeeping.",
+      "proves": "community moderation, Spanish-language reach.",
+      "skills": [
+        "community",
+        "security"
+      ],
+      "roles": [
+        "devrel"
+      ],
+      "link": "https://www.reddit.com/r/ciberseguridad/"
+    },
+    {
+      "name": "PiranhaSec (YouTube)",
+      "kind": "community",
+      "icon": "🎥",
+      "description": "Security explained in Spanish. Bench notes turned into something you can watch.",
+      "proves": "teaching, explaining technical things in Spanish.",
+      "skills": [
+        "community",
+        "security",
+        "teaching"
+      ],
+      "roles": [
+        "devrel"
+      ],
+      "link": "https://www.youtube.com/@piranha-0x7D"
+    }
+  ]
+}
