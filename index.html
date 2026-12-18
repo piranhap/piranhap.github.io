@@ -3,237 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daniel Munoz — builder, investigator, sharer</title>
-  <meta name="description" content="Daniel Munoz (piranhap) — a builder who likes learning things and showing the work. Security, DFIR, systems and applied AI. Learn it all · teach it forward · no gatekeeping." />
-  <meta name="theme-color" content="#0b0d12" />
+  <title>Daniel Munoz (piranhap)</title>
+  <meta name="description" content="Daniel Munoz (piranhap). DFIR by day; I build security tools, small models and AI agents, and write up how they work. Salt Lake City, from Chile." />
+  <meta name="theme-color" content="#0f0f0d" />
   <link rel="alternate" type="application/rss+xml" title="Daniel Munoz — blog" href="feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-
-  <!-- Decorative icon set: every <use> sits inside an aria-hidden svg. -->
-  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
-    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h14v-4"/><path d="M9 7h7M9 11h5"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  </svg>
 
   <nav class="nav" aria-label="Main">
     <a href="#" class="nav-logo">piranha@workshop:~$</a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
-    <ul class="nav-links" id="navLinks">
+    <ul class="nav-links">
       <li><a href="#workbench">./workbench</a></li>
       <li><a href="#share">./share</a></li>
       <li><a href="#blog">./blog</a></li>
-      <li><a href="#contact" class="nav-cta">contact</a></li>
+      <li><a href="#contact">./contact</a></li>
     </ul>
   </nav>
 
-  <!-- HERO -->
+  <main id="main" class="page">
   <header class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <h1 class="hero-name">Daniel Munoz</h1>
-    <p class="hero-title">
-      <span class="sr-only">I build things and show my work.</span>
-      <span aria-hidden="true">I build things and <span class="typed" id="typed">show my work.</span><span class="cursor-blink">|</span></span>
+    <p class="cmd" aria-hidden="true">whoami</p>
+    <h1>Daniel Munoz</h1>
+    <p>From Chile, now in Salt Lake City. My day job is DFIR, but what I really like is building tools, learning how they work, and sharing them.</p>
+    <p class="dim">security · DFIR · systems · applied AI · English / español</p>
+    <p class="links">
+      <a href="https://github.com/piranhap" target="_blank" rel="noopener">github</a>
+      <a href="https://www.linkedin.com/in/dmunozp/" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://huggingface.co/piranhap" target="_blank" rel="noopener">hugging face</a>
+      <a href="https://www.youtube.com/@piranha-0x7D" target="_blank" rel="noopener">youtube</a>
     </p>
-    <p class="hero-sub">
-      From Chile, now in Salt Lake City. My day job is DFIR, but what I really like is
-      building tools, learning how they work, and sharing them.
-      Everything below links to something you can open and check.
-    </p>
-    <div class="hero-actions">
-      <a href="#workbench" class="btn btn-primary">See the work</a>
-      <a href="https://github.com/piranhap" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/dmunozp/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    <div class="hero-meta">
-      <div class="terminal">
-        <p><span class="t-prompt">$</span> ls ./workbench</p>
-        <p class="t-out t-topics">
-          <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>security</span>
-          <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cpu"/></svg>systems</span>
-          <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>applied-ai</span>
-          <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>community</span>
-        </p>
-      </div>
-      <div class="hero-stats">
-        <div class="stat"><span class="stat-num">5</span><span>public projects</span></div>
-        <div class="stat"><span class="stat-num">2</span><span>languages (EN/ES)</span></div>
-        <div class="stat"><span class="stat-num">3</span><span>communities I show up for</span></div>
-      </div>
-    </div>
   </header>
 
-  <main id="main">
-  <!-- WORKBENCH: projects -->
-  <section id="workbench" class="section" aria-labelledby="workbench-title">
-    <div class="section-head reveal">
-      <h2 id="workbench-title">$ ls ./workbench <span class="t-comment"># proof of work</span></h2>
-      <p>Filter by topic. Each card says what it is, one detail worth checking, and where to open the code or the write-up.</p>
+  <!-- WORKBENCH: projects (list generated from projects.json) -->
+  <section id="workbench" aria-labelledby="workbench-title">
+    <h2 id="workbench-title" class="cmd">ls -l ./workbench</h2>
+    <p class="dim">total <span data-stat="projects">11</span> · each one links to something you can open and check.</p>
+    <div class="tag-bar" id="tagBar">
+      <!-- filters:start (generated by tools/site.py sync) -->
+      <div class="tag-row" role="group" aria-label="Filter projects by role">
+        <span class="tag-row-label" aria-hidden="true">--role</span>
+        <div class="tag-row-buttons">
+          <button class="tag" type="button" data-tag="all" aria-pressed="true">all</button>
+          <button class="tag" type="button" data-tag="ai-engineering" aria-pressed="false">AI engineering</button>
+          <button class="tag" type="button" data-tag="founding-engineer" aria-pressed="false">founding engineer</button>
+          <button class="tag" type="button" data-tag="forward-deployed" aria-pressed="false">forward-deployed (FDE)</button>
+          <button class="tag" type="button" data-tag="security-engineering" aria-pressed="false">security engineering</button>
+          <button class="tag" type="button" data-tag="incident-response" aria-pressed="false">DFIR / IR</button>
+          <button class="tag" type="button" data-tag="devops" aria-pressed="false">DevOps / platform</button>
+          <button class="tag" type="button" data-tag="devrel" aria-pressed="false">education / devrel</button>
+        </div>
+      </div>
+      <div class="tag-row" role="group" aria-label="Filter projects by skill">
+        <span class="tag-row-label" aria-hidden="true">--skill</span>
+        <div class="tag-row-buttons">
+          <button class="tag" type="button" data-tag="security" aria-pressed="false">security</button>
+          <button class="tag" type="button" data-tag="ai" aria-pressed="false">applied-ai</button>
+          <button class="tag" type="button" data-tag="agents" aria-pressed="false">agents</button>
+          <button class="tag" type="button" data-tag="mlx" aria-pressed="false">mlx</button>
+          <button class="tag" type="button" data-tag="mcp" aria-pressed="false">mcp</button>
+          <button class="tag" type="button" data-tag="python" aria-pressed="false">python</button>
+          <button class="tag" type="button" data-tag="rust" aria-pressed="false">rust</button>
+          <button class="tag" type="button" data-tag="cloud" aria-pressed="false">cloud / SaaS</button>
+          <button class="tag" type="button" data-tag="linux" aria-pressed="false">linux</button>
+          <button class="tag" type="button" data-tag="windows" aria-pressed="false">windows</button>
+          <button class="tag" type="button" data-tag="systems" aria-pressed="false">systems</button>
+          <button class="tag" type="button" data-tag="teaching" aria-pressed="false">teaching</button>
+        </div>
+      </div>
+      <!-- filters:end -->
     </div>
-    <div class="tag-bar" id="tagBar" role="group" aria-label="Filter projects by topic">
-      <button class="tag active" type="button" data-tag="all" aria-pressed="true">all</button>
-      <button class="tag" type="button" data-tag="security" aria-pressed="false">security</button>
-      <button class="tag" type="button" data-tag="ai" aria-pressed="false">applied-ai</button>
-      <button class="tag" type="button" data-tag="agents" aria-pressed="false">agents</button>
-      <button class="tag" type="button" data-tag="rust" aria-pressed="false">rust</button>
-      <button class="tag" type="button" data-tag="systems" aria-pressed="false">systems</button>
-      <button class="tag" type="button" data-tag="mlx" aria-pressed="false">mlx</button>
-      <button class="tag" type="button" data-tag="community" aria-pressed="false">community</button>
-    </div>
-    <p class="filter-status" id="filterStatus" role="status">Showing all 6 entries.</p>
-    <div class="project-grid" id="projectGrid">
+    <p class="filter-status dim" id="filterStatus" role="status"></p>
+    <ul class="entries" id="projectList">
+      <!-- projects:start (generated by tools/site.py sync) -->
+      <li class="entry" data-tags="security ai agents python linux ai-engineering founding-engineer forward-deployed security-engineering incident-response">
+        <div class="entry-head"><h3>linuxir-agent</h3> <span class="entry-links"><a href="https://github.com/piranhap/linuxir-agent" target="_blank" rel="noopener">code<span class="sr-only"> for linuxir-agent</span></a> <a href="blog/linuxir-agent.html">write-up<span class="sr-only"> for linuxir-agent</span></a></span></div>
+        <p>Multi-agent Linux DFIR triage, built for the SANS "FIND EVIL!" hackathon. Every tool call goes through one read-only <code>ToolGateway</code>, so the evidence can't be changed, by design. Findings must cite tool output or an auditor agent drops them.</p>
+        <p class="entry-note">multi-agent design, guardrails enforced in code (with a spoliation test), Linux IR know-how.</p>
+        <p class="entry-tags">security · applied-ai · agents · python · linux</p>
+      </li>
+      <li class="entry" data-tags="security ai python cloud ai-engineering forward-deployed security-engineering incident-response">
+        <div class="entry-head"><h3>workspace_analyzer</h3> <span class="entry-links"><a href="https://github.com/piranhap/workspace_analyzer" target="_blank" rel="noopener">code<span class="sr-only"> for workspace_analyzer</span></a></span></div>
+        <p>Pulls Google Workspace admin audit logs through the Admin SDK Reports API and has Gemini flag suspicious activity: odd logins, privilege escalation, data leaving through Drive, unusual API token grants. A setup script handles the GCP project, service account and <code>.env</code>, and walks you through the one manual step.</p>
+        <p class="entry-note">LLM-assisted detection on real audit logs, Google Admin SDK + service-account auth, automating a fiddly setup for someone else's environment.</p>
+        <p class="entry-tags">security · applied-ai · python · cloud / SaaS</p>
+      </li>
+      <li class="entry" data-tags="ai mlx security ai-engineering security-engineering">
+        <div class="entry-head"><h3>piranha-dork-2.0</h3> <span class="entry-links"><a href="https://huggingface.co/piranhap/piranha-dork-2.0" target="_blank" rel="noopener">model<span class="sr-only"> for piranha-dork-2.0</span></a></span></div>
+        <p>Successor to piranha-dork-1.5b: a Qwen3-1.7B LoRA fine-tune on 2,967 GHDB dorking examples (MLX, 4-bit, fused). You give it a recon goal and get back a dork ready to paste, plus the reasoning.</p>
+        <p class="entry-note">dataset building, LoRA training, eval-driven iteration.</p>
+        <p class="entry-tags">applied-ai · mlx · security</p>
+      </li>
+      <li class="entry" data-tags="ai mlx python ai-engineering">
+        <div class="entry-head"><h3>piranha-dork-1.5b</h3> <span class="entry-links"><a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">model<span class="sr-only"> for piranha-dork-1.5b</span></a> <a href="blog/fine-tuning-1-5b.html">write-up<span class="sr-only"> for piranha-dork-1.5b</span></a></span></div>
+        <p>Qwen2.5-1.5B-Instruct, LoRA fine-tuned with MLX and shipped in 4-bit (~869 MB). One narrow job: turn a plain-English request into a Google dork. Mostly for my hobby of hunting free AI credits.</p>
+        <p class="entry-note">LoRA fine-tuning with MLX, 4-bit models on Apple Silicon, publishing a model with a model card.</p>
+        <p class="entry-tags">applied-ai · mlx · python</p>
+      </li>
+      <li class="entry" data-tags="ai agents mcp python ai-engineering forward-deployed devrel">
+        <div class="entry-head"><h3>coursestack-mcp</h3> <span class="entry-links"><a href="https://github.com/piranhap/coursestack-mcp" target="_blank" rel="noopener">code<span class="sr-only"> for coursestack-mcp</span></a> <a href="blog/coursestack-mcp.html">write-up<span class="sr-only"> for coursestack-mcp</span></a></span></div>
+        <p>Local MCP server that lets an AI assistant author courses on CourseStack through its REST API: content, chapters, lessons, quizzes. I built it for my hands-on Spanish-language security and Linux courses.</p>
+        <p class="entry-note">MCP server design, wrapping a REST API as tools, teaching tooling.</p>
+        <p class="entry-tags">applied-ai · agents · mcp · python</p>
+      </li>
+      <li class="entry" data-tags="ai agents teaching ai-engineering devrel">
+        <div class="entry-head"><h3>curated-project-course</h3> <span class="entry-links"><a href="https://github.com/piranhap/curated-project-course" target="_blank" rel="noopener">code<span class="sr-only"> for curated-project-course</span></a></span></div>
+        <p>A reusable Hermes Agent skill that turns scattered courses, videos, repos and articles into one practical course built around a real deliverable: it sorts core material from the parking lot, checks claims against primary sources, and verifies the finished course.</p>
+        <p class="entry-note">agent skill design, structured multi-step workflows for AI, teaching tooling.</p>
+        <p class="entry-tags">applied-ai · agents · teaching</p>
+      </li>
+      <li class="entry" data-tags="rust systems founding-engineer devops">
+        <div class="entry-head"><h3>opendotsync</h3> <span class="entry-links"><a href="https://github.com/piranhap/opendotsync" target="_blank" rel="noopener">code<span class="sr-only"> for opendotsync</span></a> <a href="blog/opendotsync.html">write-up<span class="sr-only"> for opendotsync</span></a></span></div>
+        <p>Dotfiles + shell history sync in Rust: versioned snapshots, three merge strategies, bash/zsh/fish history merged by timestamp, optional age encryption, and systemd/launchd timers so it just runs.</p>
+        <p class="entry-note">Rust, sync and merge design, encryption, cross-platform ops (Linux + macOS).</p>
+        <p class="entry-tags">rust · systems</p>
+      </li>
+      <li class="entry" data-tags="python security teaching devops devrel">
+        <div class="entry-head"><h3>python-project-checklist</h3> <span class="entry-links"><a href="https://github.com/piranhap/python-project-checklist" target="_blank" rel="noopener">code<span class="sr-only"> for python-project-checklist</span></a></span></div>
+        <p>A 2026 refresh of codingjerk's Python project checklist, written for people doing it for the first time: uv, ruff, type checking, pre-commit, CI, Trusted Publishing and supply-chain hardening. Organized as a menu (baseline / recommended / situational), not a rulebook.</p>
+        <p class="entry-note">modern Python tooling, supply-chain awareness, explaining things to beginners.</p>
+        <p class="entry-tags">python · security · teaching</p>
+      </li>
+      <li class="entry" data-tags="systems linux devops">
+        <div class="entry-head"><h3>dotfiles-contribute</h3> <span class="entry-links"><a href="https://github.com/piranhap/dotfiles-contribute" target="_blank" rel="noopener">code<span class="sr-only"> for dotfiles-contribute</span></a></span></div>
+        <p>Git setup that DevPod applies to every new open-source contribution workspace: a no-reply identity, a global ignore so local dev files never land in a PR, and fork-workflow aliases like <code>git issue 220</code> and <code>git refresh</code>.</p>
+        <p class="entry-note">dev-environment automation, the git fork workflow, open-source hygiene.</p>
+        <p class="entry-tags">systems · linux</p>
+      </li>
+      <li class="entry" data-tags="security windows security-engineering">
+        <div class="entry-head"><h3>CVE-2013-3900 remediation</h3> <span class="entry-links"><a href="https://github.com/piranhap/CVE-2013-3900_Remediation_PowerShell" target="_blank" rel="noopener">code<span class="sr-only"> for CVE-2013-3900 remediation</span></a></span></div>
+        <p>PowerShell script that applies the registry fix for CVE-2013-3900 (WinVerifyTrust signature validation), with an undo option in case it breaks something in your environment.</p>
+        <p class="entry-note">Windows vulnerability remediation, shipping a fix with a rollback path.</p>
+        <p class="entry-tags">security · windows</p>
+      </li>
+      <li class="entry" data-tags="linux teaching devrel">
+        <div class="entry-head"><h3>linux-starter</h3> <span class="entry-links"><a href="https://github.com/piranhap/linux-starter" target="_blank" rel="noopener">code<span class="sr-only"> for linux-starter</span></a></span></div>
+        <p>A long, friendly wall of text on getting started with Linux: the terminal, desktop environments, and running a VM so you can break things safely. Written for people who are curious but a little intimidated.</p>
+        <p class="entry-note">teaching beginners, writing without gatekeeping.</p>
+        <p class="entry-tags">linux · teaching</p>
+      </li>
+      <!-- projects:end -->
+    </ul>
 
-      <article class="project-card reveal" data-tags="security ai agents">
-        <div class="project-head">
-          <svg class="icon project-icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>
-          <span class="card-kind">project</span>
-        </div>
-        <h3>linuxir-agent</h3>
-        <p class="project-summary">Multi-agent Linux DFIR triage, built for the SANS "FIND EVIL!" hackathon.</p>
-        <p class="project-detail"><span class="detail-label">detail</span> Every tool call goes through one read-only <code>ToolGateway</code>, so the evidence can't be changed by design — not because a prompt asked nicely. Findings must cite tool output or an auditor agent drops them.</p>
-        <ul class="project-tags" aria-label="Tags"><li class="chip">security</li><li class="chip">applied-ai</li><li class="chip">agents</li></ul>
-        <div class="project-links">
-          <a class="project-link" href="https://github.com/piranhap/linuxir-agent" target="_blank" rel="noopener">Code on GitHub<span class="sr-only"> (linuxir-agent)</span> <span aria-hidden="true">→</span></a>
-          <a class="project-link project-link--post" href="blog/linuxir-agent.html">Write-up<span class="sr-only">: linuxir-agent</span> <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-
-      <article class="project-card reveal" data-tags="ai mlx">
-        <div class="project-head">
-          <svg class="icon project-icon" aria-hidden="true" focusable="false"><use href="#i-cube"/></svg>
-          <span class="card-kind">project</span>
-        </div>
-        <h3>piranha-dork-1.5b</h3>
-        <p class="project-summary">A small model with one narrow job: turn a plain-English request into a Google dork — mostly for my hobby of hunting free AI credits.</p>
-        <p class="project-detail"><span class="detail-label">detail</span> Qwen2.5-1.5B-Instruct, LoRA fine-tuned with MLX and shipped in 4-bit (~869 MB), with a model card.</p>
-        <ul class="project-tags" aria-label="Tags"><li class="chip">applied-ai</li><li class="chip">mlx</li></ul>
-        <div class="project-links">
-          <a class="project-link" href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">Model on Hugging Face<span class="sr-only"> (piranha-dork-1.5b)</span> <span aria-hidden="true">→</span></a>
-          <a class="project-link project-link--post" href="blog/fine-tuning-1-5b.html">Write-up <span class="draft-label">draft</span><span class="sr-only">: piranha-dork-1.5b</span> <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-
-      <article class="project-card reveal" data-tags="ai mlx">
-        <div class="project-top">🦈</div>
-        <h3>piranha-dork-2.0</h3>
-        <p>Successor to dork-1.5b: Qwen3-1.7B LoRA fine-tune on 2,967 GHDB dorking examples (MLX, 4-bit, fused). Recon goal in, ready-to-paste dork + rationale out.</p>
-        <p class="proves"><strong>Proves:</strong> dataset building, LoRA training, eval-driven iteration.</p>
-        <div class="project-tags"><span class="chip">ai</span><span class="chip">mlx</span><span class="chip">security</span></div>
-        <a class="project-link" href="https://huggingface.co/piranhap/piranha-dork-2.0" target="_blank" rel="noopener">huggingface.co/piranhap →</a>
-      </article>
-
-
-      <article class="project-card reveal" data-tags="rust systems">
-        <div class="project-head">
-          <svg class="icon project-icon" aria-hidden="true" focusable="false"><use href="#i-sync"/></svg>
-          <span class="card-kind">project</span>
-        </div>
-        <h3>opendotsync</h3>
-        <p class="project-summary">Dotfiles and shell history sync in Rust, with timers so it just runs on Linux and macOS.</p>
-        <p class="project-detail"><span class="detail-label">detail</span> bash/zsh/fish history merged by timestamp, versioned snapshots, three merge strategies, and optional age encryption.</p>
-        <ul class="project-tags" aria-label="Tags"><li class="chip">rust</li><li class="chip">systems</li></ul>
-        <div class="project-links">
-          <a class="project-link" href="https://github.com/piranhap/opendotsync" target="_blank" rel="noopener">Code on GitHub<span class="sr-only"> (opendotsync)</span> <span aria-hidden="true">→</span></a>
-          <a class="project-link project-link--post" href="blog/opendotsync.html">Write-up<span class="sr-only">: opendotsync</span> <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-
-      <article class="project-card reveal" data-tags="ai agents">
-        <div class="project-head">
-          <svg class="icon project-icon" aria-hidden="true" focusable="false"><use href="#i-book"/></svg>
-          <span class="card-kind">project</span>
-        </div>
-        <h3>coursestack-mcp</h3>
-        <p class="project-summary">Local MCP server that lets an AI assistant author courses on CourseStack. I built it for my hands-on Spanish-language security and Linux courses.</p>
-        <p class="project-detail"><span class="detail-label">detail</span> Wraps the CourseStack REST API as tools for content, chapters, lessons and quizzes.</p>
-        <ul class="project-tags" aria-label="Tags"><li class="chip">applied-ai</li><li class="chip">agents</li></ul>
-        <div class="project-links">
-          <a class="project-link" href="https://github.com/piranhap/coursestack-mcp" target="_blank" rel="noopener">Code on GitHub<span class="sr-only"> (coursestack-mcp)</span> <span aria-hidden="true">→</span></a>
-          <a class="project-link project-link--post" href="blog/coursestack-mcp.html">Write-up<span class="sr-only">: coursestack-mcp</span> <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-
-      <article class="project-card project-card--community reveal" data-tags="community">
-        <div class="project-head">
-          <svg class="icon project-icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>
-          <span class="card-kind">community</span>
-        </div>
-        <h3>r/ciberseguridad</h3>
-        <p class="project-summary">I own r/ciberseguridad, a Spanish-speaking cybersecurity community on Reddit.</p>
-        <p class="project-detail"><span class="detail-label">detail</span> Resources, FAQ, wiki and rules. The job: keep it useful, welcoming, and free of gatekeeping.</p>
-        <ul class="project-tags" aria-label="Tags"><li class="chip">community</li></ul>
-        <div class="project-links">
-          <a class="project-link" href="https://www.reddit.com/r/ciberseguridad/" target="_blank" rel="noopener">Community on Reddit<span class="sr-only"> (r/ciberseguridad)</span> <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-
-      <article class="project-card project-card--community reveal" data-tags="community">
-        <div class="project-head">
-          <svg class="icon project-icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
-          <span class="card-kind">community</span>
-        </div>
-        <h3>PiranhaSec (YouTube)</h3>
-        <p class="project-summary">Security explained in Spanish.</p>
-        <p class="project-detail"><span class="detail-label">detail</span> Bench notes turned into something you can watch.</p>
-        <ul class="project-tags" aria-label="Tags"><li class="chip">community</li></ul>
-        <div class="project-links">
-          <a class="project-link" href="https://www.youtube.com/@piranha-0x7D" target="_blank" rel="noopener">Channel on YouTube<span class="sr-only"> (PiranhaSec)</span> <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-
-    </div>
-    <div class="now reveal">
-      <p class="t-prompt">$ tail ./now.log</p>
+    <div class="now">
+      <p class="cmd">tail ./now.log</p>
       <ul>
-        <li><span class="t-accent">linuxir-agent</span> — still active; the misses from the FOR577 run are the interesting part.</li>
-        <li><span class="t-accent">piranha-dork-1.5b</span> — next step is a real eval.</li>
-        <li><span class="t-accent">this site</span> — a write-up for every project, drafts included.</li>
+        <li><span class="hl">linuxir-agent</span>: still active. The misses from the FOR577 run are the interesting part.</li>
+        <li><span class="hl">piranha-dork-1.5b</span>: next step is a real eval.</li>
+        <li><span class="hl">this site</span>: a write-up for every project, drafts included.</li>
       </ul>
     </div>
   </section>
 
   <!-- SHARE: teaching & community -->
-  <section id="share" class="section section-alt">
-    <div class="section-head reveal">
-      <h2>$ cat ./share.txt <span class="t-comment"># teach it forward</span></h2>
-      <p>Building is half of it. The other half is handing it to people.</p>
-    </div>
-    <div class="linkedin-grid">
-      <blockquote class="li-card reveal">
-        <p><strong>En español</strong> — r/ciberseguridad and PiranhaSec on YouTube. Security learning shouldn't depend on reading English well.</p>
-        <footer><svg class="icon li-icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg> community · español</footer>
-      </blockquote>
-      <blockquote class="li-card reveal">
-        <p><strong>Blue Team Village</strong> — I volunteer with this community for defenders and people learning to defend.</p>
-        <footer><svg class="icon li-icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg> volunteer · blue team</footer>
-      </blockquote>
-      <blockquote class="li-card reveal">
-        <p><strong>801 Labs</strong> — Salt Lake City's hackerspace. I volunteer there and like being around people who build things.</p>
-        <footer><svg class="icon li-icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg> volunteer · SLC</footer>
-      </blockquote>
-      <a class="li-more reveal" href="https://www.linkedin.com/in/dmunozp/" target="_blank" rel="noopener">More on LinkedIn →</a>
-    </div>
+  <section id="share" aria-labelledby="share-title">
+    <h2 id="share-title" class="cmd">cat ./share.txt</h2>
+    <p class="dim">Building is half of it. The other half is handing it to people. Security learning shouldn't depend on reading English well.</p>
+    <ul class="entries">
+      <!-- community:start (generated by tools/site.py sync) -->
+      <li class="entry" data-tags="community security devrel">
+        <div class="entry-head"><h3>r/ciberseguridad</h3> <span class="entry-links"><a href="https://www.reddit.com/r/ciberseguridad/" target="_blank" rel="noopener">reddit<span class="sr-only"> for r/ciberseguridad</span></a></span></div>
+        <p>I own r/ciberseguridad, a Spanish-speaking cybersecurity community on Reddit: resources, FAQ, wiki and rules. The job: keep it useful, welcoming, and free of gatekeeping.</p>
+        <p class="entry-note">community moderation, Spanish-language reach.</p>
+        <p class="entry-tags">community · security</p>
+      </li>
+      <li class="entry" data-tags="community security teaching devrel">
+        <div class="entry-head"><h3>PiranhaSec (YouTube)</h3> <span class="entry-links"><a href="https://www.youtube.com/@piranha-0x7D" target="_blank" rel="noopener">channel<span class="sr-only"> for PiranhaSec (YouTube)</span></a></span></div>
+        <p>Security explained in Spanish. Bench notes turned into something you can watch.</p>
+        <p class="entry-note">teaching, explaining technical things in Spanish.</p>
+        <p class="entry-tags">community · security · teaching</p>
+      </li>
+      <!-- community:end -->
+      <li class="entry">
+        <div class="entry-head"><h3>Blue Team Village</h3> <span class="entry-links">volunteer</span></div>
+        <p>I volunteer with this community for defenders and people learning to defend.</p>
+      </li>
+      <li class="entry">
+        <div class="entry-head"><h3>801 Labs</h3> <span class="entry-links">volunteer</span></div>
+        <p>Salt Lake City's hackerspace. I volunteer there and like being around people who build things.</p>
+      </li>
+    </ul>
   </section>
 
   <!-- BLOG -->
-  <section id="blog" class="section">
-    <div class="section-head reveal">
-      <h2>$ cat ./blog <span class="t-comment"># notes from the bench</span></h2>
-      <p>What I learn, written down so it sticks.</p>
-    </div>
+  <section id="blog" aria-labelledby="blog-title">
+    <h2 id="blog-title" class="cmd">ls -t ./blog | head -3</h2>
     <div class="blog-list">
       <!-- latest:start (generated by tools/site.py sync) -->
       <a class="blog-card reveal" href="blog/coursestack-mcp.html">
@@ -252,28 +211,23 @@
         <p>Why I built it, why every tool call goes through one read-only gateway, and the honest scoreboard from a real dataset.</p>
       </a>
       <!-- latest:end -->
-      <a class="blog-card-more reveal" href="blog/">All posts →</a>
     </div>
+    <p class="links"><a href="blog/">all posts</a> <a href="feed.xml">rss</a></p>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="section section-alt">
-    <div class="contact-box reveal">
-      <p class="t-prompt contact-prompt">$ cat ./now.txt</p>
-      <h2>open to: collaboration · questions · pair-debugging</h2>
-      <p>Learn it all, share what sticks. If you're building something or hiring — say hi. <span lang="es">También en español.</span></p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/dmunozp/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/piranhap" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="https://huggingface.co/piranhap" target="_blank" rel="noopener">Hugging Face</a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@piranha-0x7D" target="_blank" rel="noopener">YouTube</a>
-      </div>
-    </div>
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="cmd">cat ./contact</h2>
+    <p>Open to collaboration, questions and pair-debugging. If you're building something or hiring, say hi. <span lang="es">También en español.</span></p>
+    <p class="links">
+      <a href="https://www.linkedin.com/in/dmunozp/" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://github.com/piranhap" target="_blank" rel="noopener">github</a>
+    </p>
   </section>
   </main>
 
   <footer class="footer">
-    <p>© 2026 Daniel Munoz · piranhap — builder, investigator, sharer · no gatekeeping</p>
+    <p>© 2026 Daniel Munoz · piranhap</p>
   </footer>
 
   <script src="script.js"></script>
