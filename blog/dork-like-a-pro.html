@@ -7,7 +7,7 @@
   <meta name="description" content="The Google search operators Daniel Munoz actually uses, mostly for his hobby of hunting free AI credits and promo offers." />
   <meta name="theme-color" content="#0f0f0d" />
   <meta name="date" content="2026-10" />
-  <meta name="summary" content="My weird hobby is Google-dorking for free AI credits. Here's the toolkit." />
+  <meta name="summary" content="The Google search operators I use when hunting for free AI credits." />
   <link rel="alternate" type="application/rss+xml" title="Daniel Munoz — blog" href="../feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,33 +32,33 @@
     <h1>Dork Like a Pro: the operators I actually use</h1>
     <p class="post-meta">search · google dorks</p>
 
-    <p>Confession: one of my hobbies is Google-dorking for free AI tokens, promo codes and credit offers. Not for a business, not to brag about a number — I just like the hunt. Every platform hides its free tier or credit program somewhere slightly different, and finding it is a little puzzle. <span lang="es">La búsqueda es la mitad de la diversión.</span></p>
-    <p>Dorks are how you stop typing three words into Google and start querying it. These are the operators I actually reach for.</p>
+    <p>One of my hobbies is Google-dorking for free AI tokens, promo codes and credit offers. I just like the hunt. Every platform hides its free tier or credit program somewhere slightly different, and finding it is a little puzzle. <span lang="es">La búsqueda es la mitad de la diversión.</span></p>
+    <p>Dorks let you query Google instead of just typing a few words into it. These are the operators I use most.</p>
 
     <h2>The everyday ones</h2>
     <ul>
-      <li><code>site:</code> — stay on one domain: <code>site:github.com mlx quantization</code></li>
-      <li><code>filetype:</code> — only PDFs, docs, etc.: <code>filetype:pdf "startup credits"</code></li>
-      <li><code>intitle:</code> / <code>allintitle:</code> — words in the page title (one, or all of them)</li>
-      <li><code>inurl:</code> — word in the URL: <code>inurl:pricing</code>, <code>inurl:credits</code></li>
-      <li><code>"exact phrase"</code> — quotes force the exact wording</li>
-      <li><code>-word</code> and <code>OR</code> — exclude noise, or accept alternatives</li>
+      <li><code>site:</code> stays on one domain: <code>site:github.com mlx quantization</code></li>
+      <li><code>filetype:</code> limits results to PDFs, docs, etc.: <code>filetype:pdf "startup credits"</code></li>
+      <li><code>intitle:</code> / <code>allintitle:</code> match words in the page title (one, or all of them)</li>
+      <li><code>inurl:</code> matches a word in the URL: <code>inurl:pricing</code>, <code>inurl:credits</code></li>
+      <li><code>"exact phrase"</code>: quotes force the exact wording</li>
+      <li><code>-word</code> and <code>OR</code> exclude noise or accept alternatives</li>
     </ul>
 
-    <h2>The underrated ones</h2>
-    <p><code>before:</code> and <code>after:</code> pin results to dates. In a field that changes as fast as AI, that's the difference between a live offer and a dead blog post from two years ago. Combine a few operators and you're surprisingly close to writing a query instead of a search.</p>
+    <h2>Less known but useful</h2>
+    <p><code>before:</code> and <code>after:</code> pin results to dates. AI offers change fast, so this filters out two-year-old posts about offers that ended long ago. Combine a few operators and it starts to feel like writing a database query.</p>
     <p>Older lists (including an earlier version of this post) mention <code>cache:</code> and <code>related:</code>. Google has retired both, so I dropped them.</p>
 
-    <h2>My favorite recipe</h2>
+    <h2>The query I use most</h2>
     <p>Hunting for free AI credits:</p>
     <pre><code>(free OR promo OR credit) (ai OR api) (token OR credits) inurl:pricing after:2026-06-01</code></pre>
-    <p>Swap <code>inurl:pricing</code> for <code>inurl:docs</code> or <code>inurl:blog</code>, or add <code>site:</code> for a specific provider. I won't pretend it's a money printer, but it's a fun way to learn how each platform structures its pages.</p>
-    <p>Plot twist: several of my better finds didn't come from official pages at all. They came from paste sites like Pastebin, where people dump all kinds of things. <code>site:pastebin.com</code> plus a few keywords is worth a try — which brings me to the rule below.</p>
+    <p>Swap <code>inurl:pricing</code> for <code>inurl:docs</code> or <code>inurl:blog</code>, or add <code>site:</code> for a specific provider. It doesn't find something every time, but it's a fun way to learn how each platform structures its pages.</p>
+    <p>Some of my better finds came from paste sites like Pastebin rather than official pages. <code>site:pastebin.com</code> plus a few keywords is worth a try, with one rule.</p>
 
     <h2>One rule</h2>
-    <p>Stick to offers that are meant to be public: free tiers, promos, credit programs, giveaways. Paste sites are also where leaked API keys end up, and those aren't "free tokens" — they're someone else's bill. Don't use them; report them if you can.</p>
+    <p>Stick to offers that are meant to be public: free tiers, promos, credit programs, giveaways. Paste sites are also where leaked API keys end up. Those aren't free tokens, they're someone else's bill. Don't use them, and report them if you can.</p>
 
-    <p>If you'd rather not write dorks by hand, I fine-tuned a tiny model to do it: <a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">piranha-dork-1.5b</a> (more in <a href="fine-tuning-1-5b.html">this note</a>).</p>
+    <p>If you'd rather not write dorks by hand, I fine-tuned a small model to do it: <a href="https://huggingface.co/piranhap/piranha-dork-2.0" target="_blank" rel="noopener">piranha-dork-2.0</a>. The first version, <a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">piranha-dork-1.5b</a>, has <a href="fine-tuning-1-5b.html">its own note</a>.</p>
 
     <a class="post-back" href="index.html">← all posts</a>
   </article>

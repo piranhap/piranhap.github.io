@@ -32,10 +32,10 @@
     <p class="blog-date">Dec 2026</p>
     <h1>opendotsync: syncing dotfiles and shell history in Rust</h1>
     <p class="post-meta">project note · rust · systems</p>
-    <p class="draft-note">// project note — what it does and how. The "why" story is coming.</p>
+    <p class="draft-note">// project note: what it does and how. Why I built it is coming later.</p>
     <!-- TODO(daniel): why you built it (what annoyed you), and what was hard in Rust. -->
 
-    <p><a href="https://github.com/piranhap/opendotsync" target="_blank" rel="noopener">opendotsync</a> keeps my dotfiles <em>and</em> my shell history in sync across machines. Dotfiles are the easy part. History is the fun part, because two machines both keep writing to it.</p>
+    <p><a href="https://github.com/piranhap/opendotsync" target="_blank" rel="noopener">opendotsync</a> keeps my dotfiles and my shell history in sync across machines. Dotfiles are easy. History is harder, because two machines keep writing to it at the same time.</p>
 
     <h2>How a sync works</h2>
     <ul>
@@ -48,12 +48,12 @@
     <h2>The merge part</h2>
     <p>There are three strategies: last-write-wins (<code>none</code>), history-aware (<code>history</code>), and additive (<code>union</code>). Shell history for bash, zsh and fish is merged by timestamp with a 60-second dedup window, so the same command typed on two machines doesn't show up twice. When a merge really can't be decided, the conflict is stashed locally and you resolve it later with <code>conflicts accept-local</code> or <code>accept-remote</code>.</p>
 
-    <h2>Small things I care about</h2>
+    <h2>Other features</h2>
     <ul>
-      <li><strong>Optional age encryption</strong> (x25519 keys), so the store can live somewhere you don't fully trust.</li>
-      <li><strong>Profiles</strong>: separate sync namespaces per machine or context.</li>
-      <li><strong><code>doctor</code></strong>: runs every independent check (config, binaries, backend access, keys, versions) and tells you what's wrong, instead of failing on the first thing.</li>
-      <li><strong><code>init</code> won't overwrite</strong> existing config unless you say <code>--reinit</code>. Tools that touch your home directory should be polite.</li>
+      <li>Optional age encryption (x25519 keys), so the store can live somewhere you don't fully trust.</li>
+      <li>Profiles: separate sync namespaces per machine or context.</li>
+      <li><code>doctor</code> runs every check (config, binaries, backend access, keys, versions) and reports everything that's wrong instead of stopping at the first failure.</li>
+      <li><code>init</code> won't overwrite existing config unless you pass <code>--reinit</code>.</li>
     </ul>
 
     <a class="post-back" href="index.html">← all posts</a>
