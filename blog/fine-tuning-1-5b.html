@@ -7,7 +7,7 @@
   <meta name="description" content="Draft note on fine-tuning piranha-dork-1.5b, a Qwen2.5-1.5B-Instruct LoRA fine-tune with MLX that writes Google dorks." />
   <meta name="theme-color" content="#0f0f0d" />
   <meta name="date" content="2026-09" />
-  <meta name="summary" content="The real recipe behind piranha-dork-1.5b, and what I still need to check." />
+  <meta name="summary" content="The recipe behind piranha-dork-1.5b, and what I still need to check." />
   <link rel="alternate" type="application/rss+xml" title="Daniel Munoz — blog" href="../feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,31 +31,31 @@
     <p class="blog-date">Sep 2026</p>
     <h1>What I Learned Fine-Tuning a 1.5B Model</h1>
     <p class="post-meta">AI · fine-tuning · MLX</p>
-    <p class="draft-note">// draft note — the facts below are real; the full write-up is still coming.</p>
+    <p class="draft-note">// draft note: the numbers below are real; the full write-up is still coming.</p>
 
-    <p><a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">piranha-dork-1.5b</a> is a small model with one job: you describe what you're looking for, it writes a Google dork. I built it because dorking for free AI credits is my hobby (<a href="dork-like-a-pro.html">see here</a>) and I wanted to learn fine-tuning on something I'd actually use.</p>
+    <p><a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">piranha-dork-1.5b</a> is a small model with one job: you describe what you're looking for, it writes a Google dork. I built it because dorking for free AI credits is my hobby (<a href="dork-like-a-pro.html">the operators I use</a>) and I wanted to learn fine-tuning on something I'd actually use.</p>
 
-    <h2>The actual recipe</h2>
+    <h2>The recipe</h2>
     <ul>
       <li><strong>Base:</strong> <code>mlx-community/Qwen2.5-1.5B-Instruct-4bit</code></li>
-      <li><strong>Method:</strong> LoRA with MLX — 600 iterations, 16 layers</li>
+      <li><strong>Method:</strong> LoRA with MLX, 600 iterations, 16 layers</li>
       <li><strong>Data:</strong> 1,000 synthetic examples, generated with an AI (760 train / 240 validation)</li>
       <li><strong>Format:</strong> plain <code>### Instruction:</code> / <code>### Response:</code> pairs</li>
       <li><strong>Train loss:</strong> 2.5 → 0.16</li>
       <li><strong>Result:</strong> 4-bit weights, about 869 MB</li>
     </ul>
 
-    <p>Honest take: it's not incredibly advanced. I had an AI generate the training data instead of hand-curating it. But it works end to end, it's published, and it's something I can build on.</p>
+    <p>It's not advanced. An AI generated the training data; I didn't hand-curate it. But it works end to end, it's published, and I can build on it. (I did: <a href="https://huggingface.co/piranhap/piranha-dork-2.0" target="_blank" rel="noopener">piranha-dork-2.0</a> is trained on 2,967 examples from the GHDB.)</p>
 
-    <h2>Things I learned (so far)</h2>
+    <h2>What I learned so far</h2>
     <ul>
-      <li><strong>The prompt format is part of the model.</strong> It was trained on the raw instruction format, not the chat template. Use the chat template and it gets confused. That one's in the model card for a reason.</li>
-      <li><strong>Low training loss is not "it works."</strong> 0.16 on synthetic data mostly tells me the model learned the shape of my examples. Whether the dorks are <em>good</em> is a different question.</li>
-      <li><strong>Small and narrow is fine.</strong> A 1.5B model doesn't need to know the world to write <code>site:</code> and <code>inurl:</code>. Under a gigabyte means it runs locally, for free.</li>
+      <li>The prompt format matters. It was trained on the raw instruction format, so the chat template confuses it. The model card says so.</li>
+      <li>Low training loss doesn't mean it works. 0.16 on synthetic data mostly says the model learned the shape of my examples, not whether its dorks are any good.</li>
+      <li>A small model is enough for a narrow job. It doesn't need to know much to write <code>site:</code> and <code>inurl:</code>, and at under a gigabyte it runs locally for free.</li>
     </ul>
 
     <h2>What I still need to do</h2>
-    <p>A real evaluation. Right now there's no eval on the model card, so I'm not making claims about how it compares to anything. Next step is a held-out set of real requests and an honest comparison with just prompting a bigger model.</p>
+    <p>A real evaluation. There's no eval on the model card yet, so I'm not claiming it beats anything. The plan is a held-out set of real requests, compared against just prompting a bigger model.</p>
     <!-- TODO(daniel): add eval numbers once you have them. -->
 
     <a class="post-back" href="index.html">← all posts</a>

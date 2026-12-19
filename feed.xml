@@ -10,7 +10,7 @@
       <link>https://piranhap.github.io/blog/coursestack-mcp.html</link>
       <guid>https://piranhap.github.io/blog/coursestack-mcp.html</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
-      <description>A local MCP server so an assistant can do the structural work while I write the content — in Spanish.</description>
+      <description>A local MCP server that handles the course structure while I write the content, in Spanish.</description>
     </item>
     <item>
       <title>opendotsync: syncing dotfiles and shell history in Rust</title>
@@ -24,21 +24,21 @@
       <link>https://piranhap.github.io/blog/linuxir-agent.html</link>
       <guid>https://piranhap.github.io/blog/linuxir-agent.html</guid>
       <pubDate>Sun, 01 Nov 2026 12:00:00 +0000</pubDate>
-      <description>Why I built it, why every tool call goes through one read-only gateway, and the honest scoreboard from a real dataset.</description>
+      <description>Why I built it, how one read-only gateway protects the evidence, and how it did on a real dataset.</description>
     </item>
     <item>
       <title>Dork Like a Pro: the operators I actually use</title>
       <link>https://piranhap.github.io/blog/dork-like-a-pro.html</link>
       <guid>https://piranhap.github.io/blog/dork-like-a-pro.html</guid>
       <pubDate>Thu, 01 Oct 2026 12:00:00 +0000</pubDate>
-      <description>My weird hobby is Google-dorking for free AI credits. Here&#x27;s the toolkit.</description>
+      <description>The Google search operators I use when hunting for free AI credits.</description>
     </item>
     <item>
       <title>What I Learned Fine-Tuning a 1.5B Model</title>
       <link>https://piranhap.github.io/blog/fine-tuning-1-5b.html</link>
       <guid>https://piranhap.github.io/blog/fine-tuning-1-5b.html</guid>
       <pubDate>Tue, 01 Sep 2026 12:00:00 +0000</pubDate>
-      <description>The real recipe behind piranha-dork-1.5b, and what I still need to check.</description>
+      <description>The recipe behind piranha-dork-1.5b, and what I still need to check.</description>
     </item>
     <item>
       <title>Running 4-bit Models on a Mac with MLX</title>

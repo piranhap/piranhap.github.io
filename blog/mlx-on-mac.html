@@ -31,15 +31,15 @@
     <p class="blog-date">Aug 2026</p>
     <h1>Running 4-bit Models on a Mac with MLX</h1>
     <p class="post-meta">MLX · Apple Silicon</p>
-    <p class="draft-note">// draft note — short on purpose. The longer version is still in my notebook.</p>
+    <p class="draft-note">// draft note: short for now. The longer version is still in my notebook.</p>
 
     <p>MLX is Apple's array framework for Apple Silicon, and <code>mlx_lm</code> sits on top of it for loading, fine-tuning and running language models. It's what I used for <a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">piranha-dork-1.5b</a>: the base model was already a 4-bit MLX conversion, I fine-tuned it with LoRA in <code>mlx_lm</code>, and the final weights are about 869 MB.</p>
 
     <h2>Why I like it for this</h2>
-    <p>For a tiny tool with one job, local is the whole point: no API bill, nothing leaves the machine, and a model under a gigabyte fits basically anywhere. You don't need a cloud GPU for every AI idea.</p>
+    <p>For a small tool with one job, running locally makes sense: no API bill, nothing leaves the machine, and a model under a gigabyte fits almost anywhere. Not every AI idea needs a cloud GPU.</p>
 
     <h2>My setup</h2>
-    <p>An M5 Mac with 48 GB of unified memory. For a sense of scale: a much bigger model, Qwen4 35B-A3B quantized to Q3_K_M, runs at around 24 tokens per second on it. (That one's a GGUF quant, so it runs through llama.cpp rather than MLX. Different tool, same point: this machine handles local models just fine.)</p>
+    <p>An M5 Mac with 48 GB of unified memory. For a sense of scale: a much bigger model, Qwen4 35B-A3B quantized to Q3_K_M, runs at around 24 tokens per second on it. (That one's a GGUF quant, so it runs through llama.cpp, not MLX. Still, it shows the machine handles local models fine.)</p>
 
     <h2>Running it</h2>
     <pre><code>import mlx_lm.fuse as f
@@ -48,7 +48,7 @@ from mlx_lm import generate
 model, tok = f.load("./piranha-dork-1.5b")
 prompt = "### Instruction:\ngenerate a google dork to find speech api credits\n\n### Response:"
 print(generate(model, tok, prompt=prompt, max_tokens=80))</code></pre>
-    <p>Note the raw instruction format — that's how it was trained.</p>
+    <p>It uses the raw instruction format because that's how the model was trained.</p>
 
     <a class="post-back" href="index.html">← all posts</a>
   </article>
