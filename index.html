@@ -93,17 +93,11 @@
         <p class="entry-note">LLM-assisted detection on real audit logs, Google Admin SDK + service-account auth, automating a fiddly setup for someone else's environment.</p>
         <p class="entry-tags">security · applied-ai · python · cloud / SaaS</p>
       </li>
-      <li class="entry" data-tags="ai mlx security ai-engineering security-engineering">
-        <div class="entry-head"><h3>piranha-dork-2.0</h3> <span class="entry-links"><a href="https://huggingface.co/piranhap/piranha-dork-2.0" target="_blank" rel="noopener">model<span class="sr-only"> for piranha-dork-2.0</span></a></span></div>
-        <p>Successor to piranha-dork-1.5b: a Qwen3-1.7B LoRA fine-tune on 2,967 GHDB dorking examples (MLX, 4-bit, fused). You give it a recon goal and get back a dork ready to paste, plus the reasoning.</p>
-        <p class="entry-note">dataset building, LoRA training, eval-driven iteration.</p>
-        <p class="entry-tags">applied-ai · mlx · security</p>
-      </li>
-      <li class="entry" data-tags="ai mlx python ai-engineering">
-        <div class="entry-head"><h3>piranha-dork-1.5b</h3> <span class="entry-links"><a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">model<span class="sr-only"> for piranha-dork-1.5b</span></a> <a href="blog/fine-tuning-1-5b.html">write-up<span class="sr-only"> for piranha-dork-1.5b</span></a></span></div>
-        <p>Qwen2.5-1.5B-Instruct, LoRA fine-tuned with MLX and shipped in 4-bit (~869 MB). One narrow job: turn a plain-English request into a Google dork. Mostly for my hobby of hunting free AI credits.</p>
-        <p class="entry-note">LoRA fine-tuning with MLX, 4-bit models on Apple Silicon, publishing a model with a model card.</p>
-        <p class="entry-tags">applied-ai · mlx · python</p>
+      <li class="entry" data-tags="ai mlx security python ai-engineering security-engineering">
+        <div class="entry-head"><h3>piranha-dork</h3> <span class="entry-links"><a href="https://huggingface.co/piranhap/piranha-dork-2.1-mlx-8bit" target="_blank" rel="noopener">2.1<span class="sr-only"> for piranha-dork</span></a> <a href="https://huggingface.co/piranhap/piranha-dork-2.0" target="_blank" rel="noopener">2.0<span class="sr-only"> for piranha-dork</span></a> <a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">1.5b<span class="sr-only"> for piranha-dork</span></a> <a href="blog/fine-tuning-1-5b.html">write-up<span class="sr-only"> for piranha-dork</span></a></span></div>
+        <p>A small model that turns a recon goal into one Google dork plus a one-line rationale. Started as a hobby tool for hunting free AI credits. Three versions so far: 1.5b (Qwen2.5-1.5B, 1,000 synthetic examples), 2.0 (Qwen3-1.7B, 2,967 GHDB examples) and 2.1 (8-bit, follows constraints like site, filetype and title, and ships a helper script).</p>
+        <p class="entry-note">dataset building, LoRA fine-tuning with MLX, improving a model across versions, publishing with model cards.</p>
+        <p class="entry-tags">applied-ai · mlx · security · python</p>
       </li>
       <li class="entry" data-tags="ai agents mcp python ai-engineering forward-deployed devrel">
         <div class="entry-head"><h3>coursestack-mcp</h3> <span class="entry-links"><a href="https://github.com/piranhap/coursestack-mcp" target="_blank" rel="noopener">code<span class="sr-only"> for coursestack-mcp</span></a> <a href="blog/coursestack-mcp.html">write-up<span class="sr-only"> for coursestack-mcp</span></a></span></div>
@@ -135,6 +129,12 @@
         <p class="entry-note">dev-environment automation, the git fork workflow, open-source hygiene.</p>
         <p class="entry-tags">systems · linux</p>
       </li>
+      <li class="entry" data-tags="windows devops">
+        <div class="entry-head"><h3>OutlookProfileRebuild</h3> <span class="entry-links"><a href="https://github.com/piranhap/OutlookProfileRebuild" target="_blank" rel="noopener">code<span class="sr-only"> for OutlookProfileRebuild</span></a></span></div>
+        <p>PowerShell script from an email-provider migration at work. It closes Outlook and anything holding Office processes, removes the old profile from the registry along with local OST/NST files, creates a fresh profile, and lets Autodiscover set up the new provider. Tested on Windows 10/11 with Outlook 2016.</p>
+        <p class="entry-note">Windows and Office administration, scripting a migration step users run themselves.</p>
+        <p class="entry-tags">windows</p>
+      </li>
       <li class="entry" data-tags="security windows security-engineering">
         <div class="entry-head"><h3>CVE-2013-3900 remediation</h3> <span class="entry-links"><a href="https://github.com/piranhap/CVE-2013-3900_Remediation_PowerShell" target="_blank" rel="noopener">code<span class="sr-only"> for CVE-2013-3900 remediation</span></a></span></div>
         <p>PowerShell script that applies the registry fix for CVE-2013-3900 (WinVerifyTrust signature validation), with an undo option in case it breaks something in your environment.</p>
@@ -154,7 +154,7 @@
       <p class="cmd">tail ./now.log</p>
       <ul>
         <li><span class="hl">linuxir-agent</span>: still active. The misses from the FOR577 run are the interesting part.</li>
-        <li><span class="hl">piranha-dork-1.5b</span>: next step is a real eval.</li>
+        <li><span class="hl">piranha-dork</span>: next step is a real eval.</li>
         <li><span class="hl">this site</span>: a write-up for every project, drafts included.</li>
       </ul>
     </div>

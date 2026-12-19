@@ -126,35 +126,32 @@
       "link": "https://github.com/piranhap/workspace_analyzer"
     },
     {
-      "name": "piranha-dork-2.0",
+      "name": "piranha-dork",
       "kind": "project",
-      "description": "Successor to piranha-dork-1.5b: a Qwen3-1.7B LoRA fine-tune on 2,967 GHDB dorking examples (MLX, 4-bit, fused). You give it a recon goal and get back a dork ready to paste, plus the reasoning.",
-      "proves": "dataset building, LoRA training, eval-driven iteration.",
+      "description": "A small model that turns a recon goal into one Google dork plus a one-line rationale. Started as a hobby tool for hunting free AI credits. Three versions so far: 1.5b (Qwen2.5-1.5B, 1,000 synthetic examples), 2.0 (Qwen3-1.7B, 2,967 GHDB examples) and 2.1 (8-bit, follows constraints like site, filetype and title, and ships a helper script).",
+      "proves": "dataset building, LoRA fine-tuning with MLX, improving a model across versions, publishing with model cards.",
       "skills": [
         "ai",
         "mlx",
-        "security"
+        "security",
+        "python"
       ],
       "roles": [
         "ai-engineering",
         "security-engineering"
       ],
-      "link": "https://huggingface.co/piranhap/piranha-dork-2.0"
-    },
-    {
-      "name": "piranha-dork-1.5b",
-      "kind": "project",
-      "description": "Qwen2.5-1.5B-Instruct, LoRA fine-tuned with MLX and shipped in 4-bit (~869 MB). One narrow job: turn a plain-English request into a Google dork. Mostly for my hobby of hunting free AI credits.",
-      "proves": "LoRA fine-tuning with MLX, 4-bit models on Apple Silicon, publishing a model with a model card.",
-      "skills": [
-        "ai",
-        "mlx",
-        "python"
+      "link": "https://huggingface.co/piranhap/piranha-dork-2.1-mlx-8bit",
+      "link_label": "2.1",
+      "more": [
+        {
+          "label": "2.0",
+          "url": "https://huggingface.co/piranhap/piranha-dork-2.0"
+        },
+        {
+          "label": "1.5b",
+          "url": "https://huggingface.co/piranhap/piranha-dork-1.5b"
+        }
       ],
-      "roles": [
-        "ai-engineering"
-      ],
-      "link": "https://huggingface.co/piranhap/piranha-dork-1.5b",
       "writeup": "blog/fine-tuning-1-5b.html"
     },
     {
@@ -237,6 +234,19 @@
         "devops"
       ],
       "link": "https://github.com/piranhap/dotfiles-contribute"
+    },
+    {
+      "name": "OutlookProfileRebuild",
+      "kind": "project",
+      "description": "PowerShell script from an email-provider migration at work. It closes Outlook and anything holding Office processes, removes the old profile from the registry along with local OST/NST files, creates a fresh profile, and lets Autodiscover set up the new provider. Tested on Windows 10/11 with Outlook 2016.",
+      "proves": "Windows and Office administration, scripting a migration step users run themselves.",
+      "skills": [
+        "windows"
+      ],
+      "roles": [
+        "devops"
+      ],
+      "link": "https://github.com/piranhap/OutlookProfileRebuild"
     },
     {
       "name": "CVE-2013-3900 remediation",

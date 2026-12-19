@@ -243,6 +243,9 @@ def load_projects() -> tuple[dict, list[str], list[str]]:
             for t in tags:
                 if t not in known:
                     errors.append(f'{where}: unknown {field[:-1]} "{t}" (add it to the "{field}" list first; known: {", ".join(known)})')
+        for extra in p.get("more", []):
+            if not (extra.get("label") and re.match(r"^https?://", extra.get("url", ""))):
+                errors.append(f"{where}: each entry in more needs a label and an http(s) url")
         w = p.get("writeup")
         if w and not (ROOT / w).exists():
             errors.append(f"{where}: writeup {w} does not exist")
@@ -285,8 +288,11 @@ def render_project(p: dict, data: dict) -> str:
     skills = {t["key"]: t["label"] for t in data["skills"]}
     tags = " ".join(p["skills"] + p["roles"])
     name = e(p["name"], quote=False)
-    links = (f'<a href="{e(p["link"])}" target="_blank" rel="noopener">{link_label(p["link"])}'
+    links = (f'<a href="{e(p["link"])}" target="_blank" rel="noopener">{e(p.get("link_label") or link_label(p["link"]))}'
              f'<span class="sr-only"> for {name}</span></a>')
+    for extra in p.get("more", []):
+        links += (f' <a href="{e(extra["url"])}" target="_blank" rel="noopener">{e(extra["label"])}'
+                  f'<span class="sr-only"> for {name}</span></a>')
     if p.get("writeup"):
         links += f' <a href="{e(p["writeup"])}">write-up<span class="sr-only"> for {name}</span></a>'
     # description and proves may contain inline HTML (e.g. <code>) on purpose
