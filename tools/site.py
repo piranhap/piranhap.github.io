@@ -243,11 +243,34 @@ def load_projects() -> tuple[dict, list[str], list[str]]:
             for t in tags:
                 if t not in known:
                     errors.append(f'{where}: unknown {field[:-1]} "{t}" (add it to the "{field}" list first; known: {", ".join(known)})')
+        link_label_value = p.get("link_label")
+        if link_label_value is not None and not (isinstance(link_label_value, str) and link_label_value.strip()):
+            errors.append(f"{where}: link_label must be a non-empty string")
+        more = p.get("more", [])
+        if not isinstance(more, list):
+            errors.append(f"{where}: more must be a list of {{label, url}} entries")
+        else:
+            for extra in more:
+                label = extra.get("label") if isinstance(extra, dict) else None
+                url = extra.get("url") if isinstance(extra, dict) else None
+                if not (isinstance(label, str) and label.strip()
+                        and isinstance(url, str) and re.match(r"^https?://\S+$", url.strip())):
+                    errors.append(f"{where}: each entry in more needs a label and an http(s) url")
         w = p.get("writeup")
         if w and not (ROOT / w).exists():
             errors.append(f"{where}: writeup {w} does not exist")
+
+        def has_todo(value: object) -> bool:
+            if isinstance(value, str):
+                return "TODO" in value
+            if isinstance(value, dict):
+                return any(has_todo(v) for v in value.values())
+            if isinstance(value, list):
+                return any(has_todo(v) for v in value)
+            return False
+
         for field, value in p.items():
-            if isinstance(value, str) and "TODO" in value:
+            if has_todo(value):
                 todos.append(f"{where}: {field} still has a TODO")
     return data, errors, todos
 
@@ -285,10 +308,16 @@ def render_project(p: dict, data: dict) -> str:
     skills = {t["key"]: t["label"] for t in data["skills"]}
     tags = " ".join(p["skills"] + p["roles"])
     name = e(p["name"], quote=False)
-    links = (f'<a href="{e(p["link"])}" target="_blank" rel="noopener">{link_label(p["link"])}'
-             f'<span class="sr-only"> for {name}</span></a>')
+    def anchor(url: str, label: str, *, external: bool = True) -> str:
+        attrs = ' target="_blank" rel="noopener"' if external else ""
+        return (f'<a href="{e(url)}"{attrs}>{e(label)}'
+                f'<span class="sr-only"> for {name}</span></a>')
+
+    links = anchor(p["link"], p.get("link_label") or link_label(p["link"]))
+    for extra in p.get("more", []) or []:
+        links += " " + anchor(extra["url"], extra["label"])
     if p.get("writeup"):
-        links += f' <a href="{e(p["writeup"])}">write-up<span class="sr-only"> for {name}</span></a>'
+        links += " " + anchor(p["writeup"], "write-up", external=False)
     # description and proves may contain inline HTML (e.g. <code>) on purpose
     return (
         f'      <li class="entry" data-tags="{e(tags)}">\n'
