@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Running 4-bit Models on a Mac with MLX — Daniel Munoz</title>
-  <meta name="description" content="Draft note on running a small 4-bit model locally with MLX on Apple Silicon." />
+  <meta name="description" content="Running a small 4-bit model locally with MLX on Apple Silicon: what I used it for, my setup, and the code that loads it." />
   <meta name="theme-color" content="#0f0f0d" />
   <meta name="date" content="2026-08" />
-  <meta name="summary" content="A short note on keeping a tiny model local. The longer version is still in my notebook." />
+  <meta name="summary" content="Keeping a tiny model local with MLX — no API bill, nothing leaves the machine." />
   <link rel="alternate" type="application/rss+xml" title="Daniel Munoz — blog" href="../feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +31,6 @@
     <p class="blog-date">Aug 2026</p>
     <h1>Running 4-bit Models on a Mac with MLX</h1>
     <p class="post-meta">MLX · Apple Silicon</p>
-    <p class="draft-note">// draft note: short for now. The longer version is still in my notebook.</p>
 
     <p>MLX is Apple's array framework for Apple Silicon, and <code>mlx_lm</code> sits on top of it for loading, fine-tuning and running language models. It's what I used for <a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">piranha-dork-1.5b</a>: the base model was already a 4-bit MLX conversion, I fine-tuned it with LoRA in <code>mlx_lm</code>, and the final weights are about 869 MB.</p>
 
@@ -48,7 +47,10 @@ from mlx_lm import generate
 model, tok = f.load("./piranha-dork-1.5b")
 prompt = "### Instruction:\ngenerate a google dork to find speech api credits\n\n### Response:"
 print(generate(model, tok, prompt=prompt, max_tokens=80))</code></pre>
-    <p>It uses the raw instruction format because that's how the model was trained.</p>
+    <p>It uses the raw instruction format because that's how the model was trained. Feed it the chat template instead and the output falls apart — the format is part of the model, whether you like it or not. The <a href="fine-tuning-1-5b.html">fine-tuning note</a> has the recipe behind these weights.</p>
+
+    <h2>The honest limits</h2>
+    <p>Local and small cuts both ways. A 1.5B model at 4-bit knows less, follows instructions worse, and needs its training format respected. What it gives back is privacy, zero marginal cost, and weights you can carry anywhere. For a narrow job like turning a recon goal into one dork, that's the right trade. For open-ended work I'd still reach for a bigger model — it just doesn't need to leave the machine for this one.</p>
 
     <a class="post-back" href="index.html">← all posts</a>
   </article>

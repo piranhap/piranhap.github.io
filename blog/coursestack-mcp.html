@@ -32,8 +32,6 @@
     <p class="blog-date">Dec 2026</p>
     <h1>coursestack-mcp: letting an AI help me build courses</h1>
     <p class="post-meta">project note · MCP · teaching</p>
-    <p class="draft-note">// project note: what it does and how. The course itself will get its own post.</p>
-    <!-- TODO(daniel): which course(s) you're building with it, and how the AI-assisted authoring actually feels. -->
 
     <p>Building a course takes a lot of time, and much of it goes into clicking around an authoring UI. <a href="https://github.com/piranhap/coursestack-mcp" target="_blank" rel="noopener">coursestack-mcp</a> is a local MCP server that lets an AI assistant do the structural work on <a href="https://coursestack.com" target="_blank" rel="noopener">CourseStack</a> through its REST API, so I can focus on the content. I built it for hands-on security and Linux courses <span lang="es">en español</span>.</p>
 
@@ -41,10 +39,15 @@
     <p>A course is a <strong>content</strong> item → <strong>chapters</strong> → <strong>lessons and quizzes</strong>, and the tools follow that shape: list/get/create/update/move/delete for content, chapters and lessons, plus <code>get_course</code>.</p>
 
     <h2>Lessons are typed blocks</h2>
-    <p>A lesson is an ordered list of typed blocks, each with its own id: <code>text</code> (markdown), <code>video</code>, <code>code-playground</code>, <code>jupyter</code>, <code>aws-lab</code>, multiple-choice and free-text questions, and more. That structure is what makes it work well with an AI: the assistant can add a lab or a quiz question without rewriting the whole lesson.</p>
+    <p>A lesson is an ordered list of typed blocks, each with its own id: <code>text</code> (markdown), <code>video</code> and <code>video-hosted</code>, <code>iframe</code>, <code>file</code>, <code>code-playground</code>, <code>system</code>, <code>network</code>, <code>jupyter</code>, <code>workspace</code>, <code>aws-lab</code>, multiple-choice and free-text questions. A quiz is its own document of pages built from those question blocks.</p>
+    <p>That structure is what makes it work well with an assistant. Instead of editing a blob of HTML, it appends a lab block here, inserts a quiz question there, and leaves the rest of the lesson alone. The change stays small and reviewable, which matters when the thing being edited is a course students will actually take.</p>
 
     <h2>Running it</h2>
-    <p>It's Python with <code>uv</code>, runs locally over stdio, and registers with Claude Code as a user-scoped MCP server. Your API key stays in a local <code>.env</code>.</p>
+    <p>It's Python 3.12+ with <code>uv</code>, runs locally over stdio, and registers with Claude Code as a user-scoped MCP server, so it's available in every project. Authentication is HTTP Basic auth with your CourseStack API key as the username; the key stays in a local <code>.env</code>, never in the repo.</p>
+    <p>Once it's registered, authoring sounds like asking for the course structure out loud — a new course, its chapters, then the lessons inside them — while I keep my hands on the actual content.</p>
+
+    <h2>Honest status</h2>
+    <p>This one's a bit stale right now. The last commit to <code>main</code> was back in July, and I haven't kept the server current since. The idea still holds — typed blocks an assistant can edit in small pieces — but I'd rather say it's stale than dress it up as finished. The course built with it gets its own post when there's something worth showing.</p>
 
     <a class="post-back" href="index.html">← all posts</a>
   </article>
