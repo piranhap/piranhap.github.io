@@ -45,7 +45,7 @@
       <link>https://piranhap.github.io/blog/mlx-on-mac.html</link>
       <guid>https://piranhap.github.io/blog/mlx-on-mac.html</guid>
       <pubDate>Sat, 01 Aug 2026 12:00:00 +0000</pubDate>
-      <description>A short note on keeping a tiny model local. The longer version is still in my notebook.</description>
+      <description>Keeping a tiny model local with MLX — no API bill, nothing leaves the machine.</description>
     </item>
   </channel>
 </rss>

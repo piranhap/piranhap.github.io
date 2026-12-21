@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What I Learned Fine-Tuning a 1.5B Model — Daniel Munoz</title>
-  <meta name="description" content="Draft note on fine-tuning piranha-dork-1.5b, a Qwen2.5-1.5B-Instruct LoRA fine-tune with MLX that writes Google dorks." />
+  <meta name="description" content="Fine-tuning piranha-dork-1.5b, a Qwen2.5-1.5B-Instruct LoRA fine-tune with MLX that writes Google dorks: the recipe, what it taught me, and the eval I still owe it." />
   <meta name="theme-color" content="#0f0f0d" />
   <meta name="date" content="2026-09" />
   <meta name="summary" content="The recipe behind piranha-dork-1.5b, and what I still need to check." />
@@ -31,7 +31,6 @@
     <p class="blog-date">Sep 2026</p>
     <h1>What I Learned Fine-Tuning a 1.5B Model</h1>
     <p class="post-meta">AI · fine-tuning · MLX</p>
-    <p class="draft-note">// draft note: the numbers below are real; the full write-up is still coming.</p>
 
     <p><a href="https://huggingface.co/piranhap/piranha-dork-1.5b" target="_blank" rel="noopener">piranha-dork-1.5b</a> is a small model with one job: you describe what you're looking for, it writes a Google dork. I built it because dorking for free AI credits is my hobby (<a href="dork-like-a-pro.html">the operators I use</a>) and I wanted to learn fine-tuning on something I'd actually use.</p>
 
@@ -45,9 +44,13 @@
       <li><strong>Result:</strong> 4-bit weights, about 869 MB</li>
     </ul>
 
-    <p>It's not advanced. An AI generated the training data; I didn't hand-curate it. But it works end to end, it's published, and I can build on it. (I did: <a href="https://huggingface.co/piranhap/piranha-dork-2.0" target="_blank" rel="noopener">piranha-dork-2.0</a> is trained on 2,967 examples from the GHDB.)</p>
+    <p>It's not advanced. An AI generated the training data; I didn't hand-curate it. But it works end to end, it's published, and I can build on it. The model card's example: ask it for a dork to find speech API credits and it answers <code>site:google.com intext:"Speech API credits"</code>. I didn't hand-write that answer — it's the shape the training data taught it.</p>
 
-    <h2>What I learned so far</h2>
+    <h2>What happened next</h2>
+    <p>I did build on it. <a href="https://huggingface.co/piranhap/piranha-dork-2.0" target="_blank" rel="noopener">piranha-dork-2.0</a> moved to Qwen3-1.7B with 2,967 examples mined from the GHDB instead of synthetic ones, and <a href="https://huggingface.co/piranhap/piranha-dork-2.1-mlx-8bit" target="_blank" rel="noopener">2.1</a> — a rank-16 LoRA on the same Qwen3-1.7B base, fused and stored at 8-bit — followed constraints like <code>site:</code>, <code>filetype:</code> and <code>title:</code>, returning a one-line rationale next to the dork, and ships a small helper script so you don't have to hand-roll its ChatML prompt. Each version fixed something the previous one got wrong, mostly around data quality rather than model size.</p>
+    <p>I'll be honest about 2.1: for dorking, it's not that bad. On the small eval on its model card — 12 constrained asks, greedy decoding — it met 20 of 23 constraints, up from 2.0's 15 of 23. But it still needs lots of work. Its known weak spots are "exposed git repos" (it should be reaching for <code>inurl:.git/config</code>) and dropping the product name when a site constraint is also in the ask.</p>
+
+    <h2>What I learned</h2>
     <ul>
       <li>The prompt format matters. It was trained on the raw instruction format, so the chat template confuses it. The model card says so.</li>
       <li>Low training loss doesn't mean it works. 0.16 on synthetic data mostly says the model learned the shape of my examples, not whether its dorks are any good.</li>
@@ -55,8 +58,7 @@
     </ul>
 
     <h2>What I still need to do</h2>
-    <p>A real evaluation. There's no eval on the model card yet, so I'm not claiming it beats anything. The plan is a held-out set of real requests, compared against just prompting a bigger model.</p>
-    <!-- TODO(daniel): add eval numbers once you have them. -->
+    <p>A real evaluation for this 1.5B model — there's no eval on its model card yet, so I'm not claiming it beats anything. 2.1 finally got a small one, which is progress, not proof. The plan is a held-out set of real requests, compared against just prompting a bigger model.</p>
 
     <a class="post-back" href="index.html">← all posts</a>
   </article>

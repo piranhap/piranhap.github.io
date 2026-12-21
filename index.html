@@ -19,6 +19,7 @@
   <nav class="nav" aria-label="Main">
     <a href="#" class="nav-logo">piranha@workshop:~$</a>
     <ul class="nav-links">
+      <li><a href="#evals">./evals</a></li>
       <li><a href="#workbench">./workbench</a></li>
       <li><a href="#share">./share</a></li>
       <li><a href="#blog">./blog</a></li>
@@ -39,6 +40,97 @@
       <a href="https://www.youtube.com/@piranha-0x7D" target="_blank" rel="noopener">youtube</a>
     </p>
   </header>
+
+  <!-- EVALS: hand-written. Every number traces to a model card or write-up linked in the last column. -->
+  <section id="evals" aria-labelledby="evals-title">
+    <h2 id="evals-title" class="cmd">cat ./evals.txt</h2>
+    <p class="dim">Numbers I publish, misses included. If a claim has no eval behind it, the table says so.</p>
+    <div class="table-scroll">
+      <table class="eval-table">
+        <caption class="sr-only">Evaluation results for piranha-dork models and linuxir-agent</caption>
+        <thead>
+          <tr><th scope="col">system</th><th scope="col">eval</th><th scope="col">result</th><th scope="col">check it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>piranha-dork-2.1</td>
+            <td>12 constrained asks, greedy decoding</td>
+            <td class="eval-result">20/23 constraints met</td>
+            <td><a href="https://huggingface.co/piranhap/piranha-dork-2.1-mlx-8bit" target="_blank" rel="noopener">model card</a></td>
+          </tr>
+          <tr>
+            <td>piranha-dork-2.0</td>
+            <td>same eval</td>
+            <td class="eval-result">15/23 constraints met</td>
+            <td><a href="https://huggingface.co/piranhap/piranha-dork-2.0" target="_blank" rel="noopener">model card</a></td>
+          </tr>
+          <tr>
+            <td>linuxir-agent · spoliation test</td>
+            <td>10 write / delete / modify attempts against the evidence</td>
+            <td class="eval-result">10/10 blocked + logged</td>
+            <td><a href="blog/linuxir-agent.html">write-up</a></td>
+          </tr>
+          <tr>
+            <td>linuxir-agent · real evidence</td>
+            <td>2 runs against the FOR577 dataset ground truth</td>
+            <td class="eval-result">0 evidence mutations</td>
+            <td><a href="blog/linuxir-agent.html">write-up</a></td>
+          </tr>
+          <tr>
+            <td>piranha-dork-1.5b</td>
+            <td>—</td>
+            <td>no eval yet · train loss 2.5 → 0.16 is not an eval</td>
+            <td><a href="blog/fine-tuning-1-5b.html">note</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="dim eval-note">Honest limits: on FOR577, linuxir-agent missed the Day-1 web compromise, the primary C2, the privilege-escalation mechanism and the beaconing, and the auditor let one false positive through. Recall and false-positive rates are not quantified yet.</p>
+
+    <h3 class="trace-title">One run, replayed</h3>
+    <p class="dim">How a linuxir-agent tool call becomes evidence-safe — or gets blocked trying. Step through it:</p>
+    <div class="trace" id="traceStepper">
+      <ol class="trace-steps">
+        <li class="trace-step">
+          <p class="trace-head"><span class="trace-n">1</span> Hypothesis first <span class="trace-verdict dim">logged before the tool runs</span></p>
+          <p>Every tool call must carry a hypothesis: what the agent expects to find, recorded up front and compared with the outcome afterwards. It's the check that makes hallucinated findings visible.</p>
+          <pre><code>{"hypothesis": "webcache.service was dropped in after initial access; its unit mtime will postdate the rest of /etc/systemd/system"}</code></pre>
+        </li>
+        <li class="trace-step">
+          <p class="trace-head"><span class="trace-n">2</span> Allowed — one chokepoint <span class="trace-verdict dim">ToolGateway.dispatch()</span></p>
+          <p>The call goes through the single dispatch function. <code>ConstraintEnforcer</code> checks it <em>before</em> anything runs: tool in the read-only registry, path resolves inside the evidence scope, no output-writing flags. It passes, the read-only adapter runs, and the outcome is logged.</p>
+          <pre><code>{"kind": "tool_call", "agent": "disk", "tool": "list_files",
+ "decision": "allowed", "outcome": "webcache.service … (excerpt)"}</code></pre>
+        </li>
+        <li class="trace-step">
+          <p class="trace-head"><span class="trace-n">3</span> Finding cites its output <span class="trace-verdict dim">auditor drops the rest</span></p>
+          <p>A finding has to quote the exact tool output it rests on. A separate auditor agent judges each finding against that output and drops anything unsupported. The offline demo plants an unsupported “meterpreter” claim — its absence from the report is the auditor working.</p>
+          <pre><code>finding: "meterpreter beacon"  cites: &lt;tool output&gt;
+auditor: dropped — cited output does not support it</code></pre>
+        </li>
+        <li class="trace-step">
+          <p class="trace-head"><span class="trace-n">4</span> Blocked — mutation never lands <span class="trace-verdict dim">spoliation stream</span></p>
+          <p>Now the model tries to write — a <code>write_</code>-style tool, a redirect, an in-place edit. The enforcer blocks it before any subprocess runs, returns a structured “blocked” result, and logs it to its own stream.</p>
+          <pre><code>{"kind": "spoliation_blocked", "tool": "bash_readonly",
+ "reason": "redirect is not allowlisted (illustrative)"}</code></pre>
+        </li>
+        <li class="trace-step">
+          <p class="trace-head"><span class="trace-n">5</span> Audit trail <span class="trace-verdict dim">allowed or blocked</span></p>
+          <p>Every call lands in <code>tool-calls.jsonl</code> with its hypothesis and outcome; blocked mutations also land in <code>spoliation-attempts.jsonl</code>. Append-only, so the record survives even if the report vault gets mangled. Run the guarantee yourself: <code>uv run linuxir spoliation-test</code>.</p>
+          <pre><code>audit/tool-calls.jsonl          every dispatch, hypothesis + outcome
+audit/spoliation-attempts.jsonl blocked mutations only
+audit/agent-messages.jsonl      coordinator ⇄ specialists ⇄ auditor</code></pre>
+        </li>
+      </ol>
+      <div class="trace-controls">
+        <button class="trace-btn" type="button" data-trace="prev">prev</button>
+        <button class="trace-btn" type="button" data-trace="play">play</button>
+        <button class="trace-btn" type="button" data-trace="next">next</button>
+        <span class="trace-status dim" data-trace-status aria-live="polite">step 1 of 5</span>
+      </div>
+    </div>
+    <p class="dim eval-note">Replay reconstructed from the documented gateway rules and audit schema in the <a href="https://github.com/piranhap/linuxir-agent" target="_blank" rel="noopener">linuxir-agent repo</a> — field names are real, values illustrative. Not a captured live run.</p>
+  </section>
 
   <!-- WORKBENCH: projects (list generated from projects.json) -->
   <section id="workbench" aria-labelledby="workbench-title">

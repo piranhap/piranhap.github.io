@@ -110,6 +110,33 @@ code { font-family: inherit; color: var(--accent); overflow-wrap: anywhere; }
 .now li { padding-left: 1.2em; text-indent: -1.2em; }
 .now li::before { content: "› "; color: var(--dim); }
 
+/* evals table + trace replay */
+.table-scroll { overflow-x: auto; margin-top: 1.25rem; }
+.eval-table { border-collapse: collapse; width: 100%; font-size: .93em; }
+.eval-table th, .eval-table td { text-align: left; padding: .55rem .75rem .55rem 0; border-top: 1px dashed var(--rule); vertical-align: top; }
+.eval-table thead th { color: var(--dim); font-weight: 400; border-top: 0; }
+.eval-table td:last-child, .eval-table th:last-child { padding-right: 0; }
+.eval-result { color: var(--accent); white-space: nowrap; }
+.eval-note { margin-top: 1rem; max-width: 40rem; }
+.trace-title { margin-top: 2.5rem; }
+.trace { margin-top: 1rem; background: var(--bg-raised); border: 1px solid var(--rule); padding: 1rem 1.1rem; }
+.trace-steps { list-style: none; }
+.trace.ready .trace-step { display: none; }
+.trace.ready .trace-step.active { display: block; }
+.trace-head { font-weight: 600; margin-bottom: .5rem; }
+.trace-verdict { font-weight: 400; }
+.trace-n { color: var(--bg); background: var(--accent); padding: 0 .4rem; margin-right: .5rem; }
+.trace-step p { max-width: 40rem; margin-bottom: .75rem; }
+.trace-step pre { background: var(--bg); border-left: 2px solid var(--rule); padding: .8rem .9rem; overflow-x: auto; margin-bottom: .75rem; }
+.trace-step pre code { color: var(--fg); white-space: pre-wrap; overflow-wrap: anywhere; }
+.trace-controls { display: none; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; margin-top: .5rem; }
+.trace.ready .trace-controls { display: flex; }
+.trace-btn { font: inherit; color: var(--dim); background: none; border: 0; cursor: pointer; padding: .15rem 0; min-height: 32px; }
+.trace-btn::before { content: "["; } .trace-btn::after { content: "]"; }
+.trace-btn:hover { color: var(--fg); }
+.trace-btn[aria-pressed="true"] { color: var(--accent); }
+.trace-btn:disabled { opacity: .35; cursor: default; }
+
 /* ============ BLOG LISTS (homepage + blog/index) ============ */
 .blog-list { display: grid; gap: 0; margin: 1rem 0; }
 .blog-card { display: block; padding: .75rem 0; color: var(--fg); border-top: 1px dashed var(--rule); }
