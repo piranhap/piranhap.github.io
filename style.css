@@ -124,6 +124,7 @@ code { font-family: inherit; color: var(--accent); overflow-wrap: anywhere; }
 .trace.ready .trace-step { display: none; }
 .trace.ready .trace-step.active { display: block; }
 .trace-head { font-weight: 600; margin-bottom: .5rem; }
+.trace-verdict { font-weight: 400; }
 .trace-n { color: var(--bg); background: var(--accent); padding: 0 .4rem; margin-right: .5rem; }
 .trace-step p { max-width: 40rem; margin-bottom: .75rem; }
 .trace-step pre { background: var(--bg); border-left: 2px solid var(--rule); padding: .8rem .9rem; overflow-x: auto; margin-bottom: .75rem; }

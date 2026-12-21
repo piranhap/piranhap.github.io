@@ -60,11 +60,18 @@
     timer = null;
     playBtn.textContent = "play";
     playBtn.setAttribute("aria-pressed", "false");
+    status.setAttribute("aria-live", "polite");
   };
 
   const play = () => {
     if (timer) { stop(); return; }
+    // Reduced motion: Play steps once instead of auto-advancing on a timer.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (index < steps.length - 1) show(index + 1);
+      return;
+    }
     if (index === steps.length - 1) show(0);
+    status.setAttribute("aria-live", "off");
     playBtn.textContent = "pause";
     playBtn.setAttribute("aria-pressed", "true");
     timer = setInterval(() => {
