@@ -1,2 +1,5 @@
 _site/
 __pycache__/
+# Local agent working docs: owner + agents only, never published
+/pipeline.md
+/AGENTS.md
